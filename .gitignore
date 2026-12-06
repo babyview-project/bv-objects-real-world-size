@@ -1,0 +1,8 @@
+# BabyView-derived frame / box tables: lab only, never in git
+data/private
+data/private/
+# per-child tables: not shared until we decide (see README)
+results/child_month_means.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
