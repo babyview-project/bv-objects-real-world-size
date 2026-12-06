@@ -30,7 +30,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "private"
-KEY_DIR = Path("/data2/j7yang/babyview-views-by-age-data/id_key")   # outside the repo
+KEY_DIR = Path("/data2/j7yang/bv-objects-real-world-size-data/id_key")   # outside the repo
 CTX = Path("/ccn2a/dataset/babyview/2025.2/outputs/merged_contexts.csv")
 W, H = 512, 910   # BabyView frames (rotated to portrait)
 

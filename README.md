@@ -37,7 +37,7 @@ to < 1e-11).
 
 ## Data
 
-`data/private/` (a symlink to `/data2/j7yang/babyview-views-by-age-data/private`) holds BabyView-derived tables:
+`data/private/` (a symlink to `/data2/j7yang/bv-objects-real-world-size-data/private`) holds BabyView-derived tables:
 
 | File | Rows | Contents |
 |---|---|---|
