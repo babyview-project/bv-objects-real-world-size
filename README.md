@@ -1,15 +1,13 @@
 # bv-objects-real-world-size
 
-Code, summary results and figures for two VSS 2026 abstracts on the objects in young children's everyday views, from
-BabyView head-camera video (35 children aged 5–36 months, recorded at home):
+Code, summary results and figures for our VSS 2026 abstract *Real real-world size: How children experience object
+categories of different real-world sizes in everyday life*, from BabyView head-camera video (35 children aged 5–36
+months, recorded at home). It covers how far away objects of different real-world sizes are, how much of the view they
+fill, how often children see them as depictions, and whether DINOv3 embeddings of children's views carry real-world
+size. Results and figures are written up in [`REPORT_real_world_size.md`](REPORT_real_world_size.md).
 
-1. **Real-world size**: *Real real-world size: How children experience object categories of different real-world sizes
-   in everyday life*. How far away objects of different real-world sizes are, how big they look, how often children
-   see them as depictions, and whether DINOv3 embeddings of children's views carry real-world size. Results and figures
-   are written up in [`REPORT_real_world_size.md`](REPORT_real_world_size.md).
-2. **Age changes**: *Fewer, smaller and farther: how objects in young children's everyday views change from 5 to 36
-   months*. How the number, size and distance of objects in view change with age, and whether activity and location
-   explain those changes.
+The repo also holds age-changes analyses: how the number, size and distance of objects in view change with age, and
+whether activity and location explain those changes. Some of these may be added to the abstract.
 
 Objects were detected and named by Qwen3.8-27B in frames sampled every 5 s (body parts excluded), distance was
 estimated by Depth Pro 2, image clutter was measured on a sample of frames, and activity and location come from
@@ -27,7 +25,7 @@ analysis/
   size_within_category.py       same objects smaller, or different objects? (within-category size by age)
   descriptives.py               hours, children, ages, objects, context coverage
   figures.py                    figures/ fig1-5, from results/ only
-  check_abstract_numbers.py     checks all 32 numbers in the age-changes abstract against results/
+  check_abstract_numbers.py     checks 32 age-change numbers (from an earlier draft) against results/
 export/
   export_data.py                builds data/private/ from the object-detection repo's outputs (lab server only)
   export_realworld_size.py      adds boxes_depth.parquet and dino_sums.npz (lab server only)
@@ -69,7 +67,7 @@ python analysis/age_scene.py               # ~15 min (frame-level fixed-effects 
 python analysis/size_within_category.py
 python analysis/descriptives.py
 python analysis/figures.py                 # reads results/ only
-python analysis/check_abstract_numbers.py  # exits 1 if any abstract number disagrees with results/
+python analysis/check_abstract_numbers.py  # exits 1 if any of those numbers disagrees with results/
 ```
 
 `analysis/figures.py` reads only `results/`, so it runs without `data/private/`. `realworld_size_figures.py` also needs
