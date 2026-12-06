@@ -19,11 +19,18 @@ Embeddings: data/private/dino_sums.npz (DINOv3 sums per child x category x real 
 
   python analysis/realworld_size.py analyze
   python analysis/realworld_size.py claims
+  RWS_SET=expanded python analysis/realworld_size.py analyze|claims   # the expanded category set (see below)
 Outputs: results/realworld_size/*.csv (category-level and aggregate only)
+
+Category sets (RWS_SET): main (default) = the 150 main-set categories; expanded = the main set plus every other Qwen
+category with an exact THINGS match, >= 20 children and >= 500 boxes, that did not fail the crowd check and is not a body
+part or a person (export/export_realworld_size_expanded.py). Expanded reads data/realworld_size_ratings_expanded.csv and
+data/private/expanded/, and writes results/realworld_size_expanded/. Size groups are thirds of whichever set is used.
 """
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import numpy as np
@@ -32,14 +39,19 @@ from scipy import stats
 from scipy.spatial.distance import pdist, squareform
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIV = ROOT / "data" / "private"
-RES = ROOT / "results" / "realworld_size"
+SET = os.environ.get("RWS_SET", "main")
+assert SET in ("main", "expanded"), f"RWS_SET must be main or expanded, not {SET}"
+SFX = "" if SET == "main" else "_expanded"
+PRIV_BASE = ROOT / "data" / "private"                     # frames.parquet: same for both sets
+PRIV = PRIV_BASE if SET == "main" else PRIV_BASE / "expanded"
+RES = ROOT / "results" / f"realworld_size{SFX}"
+FIG = ROOT / "figures" / f"realworld_size{SFX}"
 N_BOOT, SEED = 2000, 0
 KEYS = ["real", "near", "large", "older"]
 
 
 def ratings() -> pd.DataFrame:
-    R = pd.read_csv(ROOT / "data" / "realworld_size_ratings.csv", index_col=0)
+    R = pd.read_csv(ROOT / "data" / f"realworld_size_ratings{SFX}.csv", index_col=0)
     return R.rename(columns={"things_median_size": "things_median"})
 
 
@@ -154,7 +166,7 @@ def analyze():
     print("\nvehicles:\n", Ca[Ca.domain == "vehicle"][["boxes", "size", "dist_m", "area_pct", "depicted"]].round(3).to_string())
     # THINGS-wide median as an external small/big cut
     tm = R.things_median.iloc[0]
-    print(f"\nTHINGS-wide median size {tm:.0f}: {int((R['size'] < tm).sum())} of {len(R)} main-set categories smaller; "
+    print(f"\nTHINGS-wide median size {tm:.0f}: {int((R['size'] < tm).sum())} of {len(R)} categories smaller; "
           f"share of real boxes in smaller categories {bx[bx.real].cat.map(R['size']).lt(tm).mean():.0%}")
 
     # 3 development ----------------------------------------------------------

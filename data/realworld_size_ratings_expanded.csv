@@ -1,0 +1,396 @@
+category,size,lives,things_concepts,exact_match,domain,things_median_size,main_set
+abacus,241.7059,1.5128,abacus,True,home decor,230.0224,False
+air conditioner,281.9239,1.2895,air_conditioner,True,electronic device,230.0224,False
+alligator,311.5217,7.0,alligator,True,animal,230.0224,False
+ambulance,378.7041,1.3333,ambulance,True,vehicle,230.0224,False
+appliance,241.8085,1.2564,"curling_iron, food_processor, hotplate, icemaker, iron, sewing_machine, waffle_iron",False,electronic device,230.0224,True
+apron,258.5851,1.1714,apron,True,clothing,230.0224,True
+avocado,198.4783,5.1892,avocado,True,food,230.0224,False
+awning,322.625,1.5143,awning,True,other,230.0224,False
+backpack,253.6744,1.359,backpack,True,container,230.0224,True
+bag,242.2027,1.1622,bag,True,container,230.0224,True
+ball,208.8171,1.0526,ball,True,other,230.0224,True
+balloon,235.8023,1.3056,balloon,True,other,230.0224,True
+banana peel,203.9881,3.15,banana_peel,True,other,230.0224,False
+baseball,200.5,1.2895,baseball,True,other,230.0224,False
+basket,252.7889,1.3333,basket,True,container,230.0224,True
+basketball,243.1304,1.1538,basketball,True,other,230.0224,True
+bat,258.9348,1.3514,bat2,True,other,230.0224,False
+bathtub,312.2021,1.2857,bathtub,True,container,230.0224,False
+bead,136.4787,1.1579,bead,True,clothing,230.0224,False
+bear,323.375,6.9474,bear,True,animal,230.0224,True
+bed,328.64,1.3429,bed,True,furniture,230.0224,True
+bed sheet,307.625,1.2632,sheet,True,clothing,230.0224,False
+bee,138.6087,6.9459,bee,True,other,230.0224,False
+belt,239.186,1.2105,belt,True,clothing,230.0224,True
+bicycle,304.1064,1.3684,bike,True,vehicle,230.0224,True
+bin,271.0244,1.1944,bin,True,container,230.0224,False
+binder,242.2442,1.3056,binder,True,other,230.0224,True
+blackboard,304.125,1.3333,chalkboard,True,other,230.0224,False
+blanket,299.7232,1.139,"blanket, quilt",True,home decor,230.0224,True
+blender,243.6222,1.3684,blender,True,electronic device,230.0224,False
+block,206.8214,1.6667,block,True,other,230.0224,False
+blueberry,141.9022,4.5789,blueberry,True,food,230.0224,False
+board,293.1143,1.3421,"bulletin_board, diving_board, ironing_board, palette, scoreboard, snowboard, springboard, surfboard",False,tool,230.0224,True
+board game,253.75,1.2973,board_game,True,other,230.0224,False
+book,229.1705,1.6923,book,True,other,230.0224,False
+bookshelf,306.0532,1.6111,bookshelf,True,furniture,230.0224,False
+boot,240.12,1.3611,boot,True,clothing,230.0224,True
+bottle,223.0465,1.3077,bottle,True,container,230.0224,True
+bow,199.6216,1.2895,bow3,True,clothing,230.0224,False
+box,254.0625,1.2432,box,True,container,230.0224,True
+bracelet,186.0714,1.175,bracelet2,True,clothing,230.0224,False
+branch,271.5476,6.3514,branch,True,food,230.0224,False
+bread,232.1136,1.8333,bread,True,food,230.0224,True
+brick,228.5444,1.4,brick,True,other,230.0224,False
+broom,269.8043,1.2821,broom,True,tool,230.0224,True
+brush,215.7826,1.1515,brush,True,tool,230.0224,False
+bubble,163.7159,1.6111,bubble,True,other,230.0224,True
+bucket,250.6957,1.2286,bucket,True,container,230.0224,True
+bus,392.2391,1.1316,bus,True,vehicle,230.0224,True
+bush,272.975,6.3077,bush,True,other,230.0224,False
+butter,193.6184,1.8611,butter,True,food,230.0224,False
+butterfly,166.6023,6.9231,butterfly,True,other,230.0224,False
+button,142.9688,1.2973,button1,True,clothing,230.0224,False
+cabinet,281.55,1.1579,cabinet,True,furniture,230.0224,True
+cable,210.1429,1.2973,cable,True,electronic device,230.0224,False
+cactus,260.4419,6.6389,cactus,True,other,230.0224,False
+cage,297.4286,1.1944,cage,True,container,230.0224,False
+cake,242.4146,1.3514,cake,True,food,230.0224,False
+calculator,211.0213,1.2632,calculator,True,electronic device,230.0224,False
+camera,213.8222,1.2895,camera1,True,electronic device,230.0224,True
+can,211.9688,1.2632,can,True,container,230.0224,True
+candy,155.122,1.2727,candy,True,food,230.0224,False
+canister,222.7073,1.7105,canister,True,container,230.0224,False
+car seat,288.9318,1.1316,car_seat,True,other,230.0224,False
+cardboard,248.2692,1.3158,cardboard,True,other,230.0224,False
+cardigan,260.8214,1.1389,cardigan,True,clothing,230.0224,True
+cat,245.7436,6.8974,cat,True,animal,230.0224,True
+caterpillar,156.6087,6.8529,caterpillar,True,other,230.0224,False
+cereal,165.8378,1.4865,cereal,True,food,230.0224,False
+chair,290.0,1.4865,chair,True,furniture,230.0224,True
+chandelier,278.3444,1.4211,chandelier,True,home decor,230.0224,False
+charger,194.0238,1.2368,charger,True,other,230.0224,False
+cheese,196.9881,2.3684,cheese,True,food,230.0224,False
+cherry,150.8864,4.6923,cherry,True,food,230.0224,False
+chest,257.3222,1.1351,chest2,True,furniture,230.0224,False
+chick,195.5426,6.7436,chick,True,animal,230.0224,False
+chicken,247.6771,5.5676,chicken2,True,animal,230.0224,True
+chopstick,199.9896,1.4054,chopsticks,True,tool,230.0224,False
+clay,184.6,1.8571,clay,True,other,230.0224,False
+clock,230.4889,1.4737,clock,True,home decor,230.0224,True
+closet,329.9737,1.4167,closet,True,furniture,230.0224,True
+cloth,217.3312,1.3066,"bandanna, dishrag, duster, gauze, handkerchief, patch, sail, velcro",False,tool,230.0224,True
+clothes,263.6026,1.3333,clothes,True,clothing,230.0224,False
+cloud,386.3333,2.1081,cloud,True,other,230.0224,False
+coaster,199.4651,1.3611,coaster,True,home decor,230.0224,False
+coat,274.8068,1.3514,coat,True,clothing,230.0224,True
+coat rack,290.4479,1.2821,coat_rack,True,furniture,230.0224,False
+coin,146.3229,1.2105,coin,True,food,230.0224,False
+column,341.9884,1.2778,column,True,furniture,230.0224,False
+container,249.9861,1.0556,container,True,container,230.0224,True
+controller,194.7852,1.2996,"joystick, valve",False,electronic device,230.0224,True
+cookie,193.3571,1.1667,cookie,True,food,230.0224,False
+cooler,269.7738,1.3421,cooler,True,electronic device,230.0224,False
+cord,227.2963,1.1351,cord,True,other,230.0224,False
+couch,325.7619,1.1351,couch,True,furniture,230.0224,True
+counter,292.8333,1.1622,counter,True,furniture,230.0224,False
+cow,332.0132,6.8997,"bull, cow",False,animal,230.0224,True
+crab,212.3256,6.8919,crab,True,animal,230.0224,False
+crate,276.7703,1.2973,crate,True,container,230.0224,True
+crayon,176.0581,1.1842,crayon,True,other,230.0224,False
+crib,296.9767,1.3684,crib,True,furniture,230.0224,False
+croissant,207.4651,1.973,croissant,True,food,230.0224,False
+cucumber,217.1413,5.2051,cucumber,True,food,230.0224,True
+cup,209.5653,1.1763,"cup, mug",True,container,230.0224,True
+cupcake,194.5581,1.525,cupcake,True,food,230.0224,False
+curtain,303.9889,1.3889,curtain,True,home decor,230.0224,True
+cushion,260.6136,1.1765,cushion,True,home decor,230.0224,False
+cutting board,246.061,1.4054,cutting_board,True,tool,230.0224,False
+decoration,164.6375,1.525,"brooch, centerpiece, christmas_tree, crucifix, cufflink, diamond, gargoyle, graffiti, jewel, jewelry, pearl, ring, ruby, sequin, totem_pole, whipped_cream, wind_chimes",False,home decor,230.0224,True
+deer,309.8889,6.7895,deer,True,animal,230.0224,False
+desk,302.7955,1.4865,desk,True,furniture,230.0224,True
+diaper,227.0612,1.2564,diaper,True,clothing,230.0224,False
+dish,230.859,1.1579,dish,True,container,230.0224,False
+dishwasher,297.2442,1.2632,dishwasher,True,electronic device,230.0224,True
+dog,268.4318,6.9167,dog,True,animal,230.0224,True
+doll,231.5513,1.1622,doll,True,other,230.0224,False
+dollhouse,272.9348,1.3333,dollhouse,True,other,230.0224,False
+dolphin,322.4302,6.9744,dolphin,True,animal,230.0224,False
+donut,206.5,1.2941,donut,True,food,230.0224,False
+door,313.4125,1.4474,door,True,other,230.0224,False
+door handle,194.4186,1.3158,doorknob,True,other,230.0224,False
+doormat,260.2021,1.0811,doormat,True,home decor,230.0224,True
+drain,198.5676,1.3611,drain,True,other,230.0224,False
+drawer,264.5532,1.2051,drawer,True,container,230.0224,False
+dress,279.6625,1.3889,dress,True,clothing,230.0224,True
+dresser,308.0889,1.2162,dresser,True,furniture,230.0224,False
+drill,234.775,1.3714,drill,True,electronic device,230.0224,False
+drum,263.3409,1.2632,drum,True,other,230.0224,True
+dryer,294.6512,1.4211,dryer,True,electronic device,230.0224,False
+dumbbell,236.9186,1.0526,dumbbell,True,other,230.0224,True
+dustpan,241.7766,1.4054,dustpan,True,tool,230.0224,False
+earring,135.9778,1.125,earring,True,clothing,230.0224,False
+easel,280.5125,1.3947,easel,True,furniture,230.0224,False
+egg,180.6829,4.7143,egg,True,food,230.0224,False
+eggplant,222.2889,5.3947,eggplant,True,food,230.0224,False
+envelope,215.0109,1.3158,envelope,True,other,230.0224,True
+eraser,152.9149,1.1842,eraser,True,other,230.0224,True
+fan,260.4286,1.2162,fan,True,electronic device,230.0224,True
+faucet,222.9651,1.2895,faucet,True,other,230.0224,False
+fence,340.3902,1.6053,fence,True,other,230.0224,False
+figurine,202.1829,1.5,figurine,True,home decor,230.0224,False
+filing cabinet,289.7609,1.1892,filing_cabinet,True,furniture,230.0224,True
+fire extinguisher,261.7222,1.5,extinguisher,True,other,230.0224,False
+fire hydrant,275.5556,1.275,fire_hydrant,True,other,230.0224,False
+fire truck,397.1667,1.2353,firetruck,True,vehicle,230.0224,True
+fireplace,294.7045,1.5676,fireplace,True,other,230.0224,False
+fish,209.3488,6.8108,fish,True,animal,230.0224,True
+flag,269.5256,1.1842,flag,True,home decor,230.0224,False
+flip-flop,224.1744,1.0938,flip_flop,True,clothing,230.0224,False
+flower,243.5326,4.3243,bouquet,True,other,230.0224,False
+fork,198.3171,1.3429,fork,True,tool,230.0224,False
+fox,267.6064,6.8421,fox,True,animal,230.0224,False
+frame,262.6591,1.2895,frame,True,home decor,230.0224,False
+frog,190.0652,6.8684,frog,True,animal,230.0224,True
+garland,258.95,2.6571,wreath,True,home decor,230.0224,False
+garlic,163.3837,5.2571,garlic,True,food,230.0224,False
+garment,260.6196,1.3158,"bolo_tie, bowtie, boxer_shorts, bra, bulletproof_vest, cape, chaps, cloak, corset, jumpsuit, leggings, leotard, loincloth, panties, pantsuit, shawl, snowsuit, straightjacket, suit, sweatsuit, swimsuit, tie, toga, undershirt, veil, vest, wetsuit",False,clothing,230.0224,True
+gate,325.0444,1.2162,gate,True,other,230.0224,False
+gear,198.1833,1.2821,gear,True,other,230.0224,False
+giraffe,371.0488,6.8919,giraffe,True,animal,230.0224,False
+glass,218.3958,1.1579,glass,True,container,230.0224,True
+glasses,205.9773,1.2432,glasses,True,clothing,230.0224,True
+globe,248.9556,1.2222,globe,True,home decor,230.0224,False
+glove,210.5218,1.5288,"baseball_glove, glove",True,clothing,230.0224,True
+grape,153.1512,5.7568,grape,True,food,230.0224,False
+grass,142.9429,6.4444,grass,True,other,230.0224,False
+grill,282.8667,1.3333,grill,True,other,230.0224,False
+guitar,276.7604,1.5641,guitar,True,other,230.0224,True
+hairbrush,218.1889,1.325,hairbrush,True,tool,230.0224,False
+hammer,232.5244,1.1667,hammer,True,tool,230.0224,True
+hamper,278.6222,1.1622,laundry_basket,False,container,230.0224,True
+handle,205.7209,1.1282,handle,True,other,230.0224,False
+hanger,240.5854,1.3243,hanger,True,furniture,230.0224,False
+hat,233.1977,1.5833,hat,True,clothing,230.0224,True
+headband,212.8556,1.3158,headband,True,clothing,230.0224,False
+headphones,201.2738,1.3056,headphones,True,other,230.0224,False
+heater,273.6905,1.1026,heater,True,electronic device,230.0224,True
+hedge,309.6571,6.2,hedge,True,other,230.0224,False
+helicopter,391.3222,1.359,helicopter,True,vehicle,230.0224,False
+helmet,241.3333,1.1795,helmet,True,other,230.0224,True
+hinge,176.7222,1.4103,hinge,True,other,230.0224,False
+hoodie,260.8085,1.1892,hoodie,True,clothing,230.0224,False
+hook,173.1395,1.1351,hook2,True,tool,230.0224,False
+hoop,235.7159,1.3243,basketball_hoop,True,other,230.0224,False
+hose,274.4878,1.1892,hose,True,tool,230.0224,False
+ice cream,159.1222,1.9189,ice_cream,True,food,230.0224,True
+jacket,268.5116,1.359,jacket,True,clothing,230.0224,False
+jar,216.9787,1.0541,jar,True,container,230.0224,True
+jeans,268.9886,1.3158,jeans,True,clothing,230.0224,True
+jug,236.2,1.2308,jug,True,container,230.0224,True
+kettle,240.5541,1.2222,kettle,True,tool,230.0224,False
+key,165.8721,1.1053,key,True,other,230.0224,False
+keyboard,248.3409,1.4167,keyboard,True,electronic device,230.0224,True
+knife,209.7273,1.3056,knife,True,tool,230.0224,True
+knob,190.8,1.2632,knob,True,other,230.0224,False
+ladder,332.4024,1.3636,ladder,True,tool,230.0224,False
+ladle,217.5595,1.3143,ladle,True,tool,230.0224,True
+ladybug,126.5444,6.8333,ladybug,True,other,230.0224,False
+lantern,238.2619,1.2857,lantern,True,other,230.0224,False
+laptop,250.9239,1.3714,laptop,True,electronic device,230.0224,True
+leaf,182.3256,5.7297,leaf,True,other,230.0224,False
+lego,150.5385,1.3077,lego,True,other,230.0224,False
+lemon,191.0333,5.125,lemon,True,food,230.0224,False
+lettuce,226.8068,5.65,lettuce,True,other,230.0224,False
+lid,224.3421,1.1026,lid,True,other,230.0224,False
+light,256.9419,1.2632,lamp,True,electronic device,230.0224,True
+light bulb,192.9667,1.2432,lightbulb,True,electronic device,230.0224,False
+light switch,182.3511,1.359,light_switch,True,other,230.0224,False
+lime,179.8721,4.7895,lime,True,food,230.0224,False
+lion,313.0444,6.9714,lion,True,animal,230.0224,True
+magnet,162.3056,1.4211,magnet,True,other,230.0224,False
+map,264.0795,1.4615,map,True,home decor,230.0224,False
+marker,189.9146,1.3056,marker,True,tool,230.0224,False
+mask,214.7561,1.4444,mask,True,clothing,230.0224,False
+mat,264.0761,1.1622,mat,True,home decor,230.0224,False
+mattress,329.1957,1.1892,mattress,True,furniture,230.0224,False
+measuring cup,204.9625,1.1053,measuring_cup,True,tool,230.0224,True
+meat,216.3833,3.1714,meat,True,food,230.0224,False
+microphone,216.4419,1.3684,microphone,True,electronic device,230.0224,True
+microwave,260.3415,1.3243,microwave,True,electronic device,230.0224,True
+milk,222.78,2.027,milk,True,other,230.0224,False
+mirror,257.5952,1.3056,mirror,True,home decor,230.0224,True
+mixer,245.7927,1.1892,mixer,True,electronic device,230.0224,False
+monkey,271.5568,6.8333,monkey,True,animal,230.0224,True
+mop,276.5217,1.3333,mop,True,tool,230.0224,True
+mouse,193.9048,6.7895,mouse1,True,animal,230.0224,False
+muffin,198.5326,1.3077,muffin,True,food,230.0224,False
+napkin,204.2717,1.2051,napkin,True,home decor,230.0224,False
+necklace,184.2326,1.3889,necklace,True,clothing,230.0224,True
+nightstand,276.4881,1.2051,nightstand,True,furniture,230.0224,False
+noodle,168.093,1.641,noodle,True,food,230.0224,False
+notebook,235.6667,1.4211,notebook,True,other,230.0224,False
+octopus,262.0682,6.8205,octopus,True,animal,230.0224,False
+onion,201.8,5.6667,onion,True,food,230.0224,False
+orange,202.6477,4.9143,orange,True,food,230.0224,True
+outlet,192.5,1.2647,outlet,True,other,230.0224,False
+oven,285.4,1.1351,oven,True,electronic device,230.0224,True
+owl,242.7222,6.9714,owl,True,animal,230.0224,True
+pacifier,168.0111,1.129,pacifier,True,other,230.0224,False
+paint,234.7083,1.8919,paint,True,clothing,230.0224,False
+paintbrush,206.7841,1.4286,paintbrush,True,tool,230.0224,True
+painting,265.4861,1.5135,painting,True,home decor,230.0224,False
+pajamas,269.1047,1.3714,pajamas,True,clothing,230.0224,False
+pan,241.3333,1.4,pan,True,tool,230.0224,True
+pancake,220.0978,1.5526,pancake,True,food,230.0224,False
+panda,306.5109,6.9744,panda,True,animal,230.0224,False
+pants,269.3085,1.1579,pants,True,clothing,230.0224,False
+paper,224.141,1.3333,paper,True,other,230.0224,False
+paper towel,229.4205,1.3056,paper_towel,True,tool,230.0224,True
+pasta,174.4659,1.3784,pasta,True,food,230.0224,False
+peach,196.0349,4.8158,peach,True,food,230.0224,False
+pear,201.619,5.1795,pear,True,food,230.0224,False
+pen,191.131,1.1714,pen,True,other,230.0224,True
+pencil,195.6591,1.1944,pencil,True,other,230.0224,False
+penguin,263.5357,6.8919,penguin,True,animal,230.0224,True
+pepper,185.0521,2.4118,pepper2,True,food,230.0224,False
+phone,214.9348,1.1562,phone,True,electronic device,230.0224,True
+photo,218.8837,1.9737,photograph,True,home decor,230.0224,False
+piano,322.4773,1.2051,piano,True,other,230.0224,True
+pig,282.9787,6.8684,pig,True,animal,230.0224,True
+pillow,256.7857,1.25,pillow,True,home decor,230.0224,True
+pineapple,231.2889,5.8378,pineapple,True,food,230.0224,False
+pipe,198.3068,1.2778,pipe2,True,other,230.0224,False
+pitcher,232.3333,1.2973,pitcher,True,container,230.0224,True
+pizza,245.5909,1.325,pizza,True,food,230.0224,True
+plant,215.9983,6.7749,"flower, plant",True,other,230.0224,True
+plate,229.25,1.3784,plate,True,container,230.0224,True
+playpen,304.8452,1.2564,playpen,True,furniture,230.0224,False
+plug,170.9875,1.2632,plug,True,other,230.0224,False
+pole,320.2286,1.2051,pole,True,other,230.0224,True
+pony,318.4674,6.8889,pony,True,animal,230.0224,False
+post,333.2476,1.2268,"goalpost, lamppost, stake, telephone_pole",False,other,230.0224,True
+pot,239.0341,1.3243,pot,True,container,230.0224,True
+potato,200.5,5.1081,potato,True,food,230.0224,True
+printer,264.9388,1.2895,printer,True,electronic device,230.0224,True
+pumpkin,243.2812,5.8378,pumpkin,True,food,230.0224,False
+purse,237.8068,1.1667,purse,True,clothing,230.0224,True
+rabbit,233.1364,6.8333,rabbit,True,animal,230.0224,True
+rack,287.7073,1.2432,rack1,True,furniture,230.0224,False
+radiator,283.1111,1.4412,radiator,True,electronic device,230.0224,False
+radio,246.2222,1.5128,radio,True,electronic device,230.0224,True
+railing,295.8485,1.1944,railing,True,other,230.0224,False
+ramp,336.7,1.1842,ramp,True,other,230.0224,False
+rattle,200.55,1.2778,rattle,True,other,230.0224,False
+refrigerator,313.5957,1.2895,refrigerator,True,electronic device,230.0224,True
+remote control,214.4651,1.3889,remote_control,True,electronic device,230.0224,True
+rice,115.413,3.8205,rice,True,food,230.0224,False
+robe,268.9333,1.2632,robe,True,clothing,230.0224,False
+robot,289.35,1.675,robot,True,other,230.0224,False
+rock,173.3721,1.5429,rock,True,other,230.0224,False
+rocking horse,285.52,1.359,rocking_horse,True,other,230.0224,False
+rose,193.7442,6.359,rose,True,other,230.0224,False
+rug,318.4595,1.1026,rug,True,home decor,230.0224,True
+ruler,230.2159,1.2368,ruler,True,tool,230.0224,False
+salad,221.2375,2.2105,salad,True,food,230.0224,False
+salt shaker,186.0,1.2368,saltshaker,True,container,230.0224,True
+sandwich,217.2292,1.75,sandwich,True,food,230.0224,True
+scale,261.1477,1.2973,scale,True,tool,230.0224,True
+scarf,241.3143,1.359,scarf,True,clothing,230.0224,True
+scissors,211.3587,1.25,scissors,True,other,230.0224,False
+scooter,293.0349,1.2857,scooter,True,vehicle,230.0224,False
+sheep,294.6667,6.9189,sheep,True,animal,230.0224,True
+shelf,273.2556,1.2857,shelf,True,furniture,230.0224,False
+shirt,260.3977,1.1579,shirt,True,clothing,230.0224,True
+shopping cart,295.6489,1.3333,shopping_cart,True,vehicle,230.0224,True
+shorts,244.3953,1.1579,shorts,True,clothing,230.0224,False
+shower curtain,305.8878,1.1316,shower_curtain,True,home decor,230.0224,True
+shower head,210.8854,1.2821,showerhead,True,other,230.0224,False
+sign,258.5581,1.4054,road_sign,False,other,230.0224,True
+sink,266.0745,1.1081,sink,True,furniture,230.0224,True
+skirt,256.3587,1.3077,skirt,True,clothing,230.0224,True
+slide,322.0417,1.2778,chute,True,other,230.0224,False
+slipper,223.5238,1.1389,slipper,True,clothing,230.0224,False
+snack,179.1111,1.4615,snack,True,food,230.0224,False
+snowman,295.7907,1.2432,snowman,True,home decor,230.0224,False
+soap,192.5714,1.3077,soap,True,other,230.0224,False
+sock,213.7439,1.2895,sock,True,clothing,230.0224,True
+soup,206.8125,1.6389,soup,True,food,230.0224,True
+spatula,221.7674,1.0833,spatula,True,tool,230.0224,False
+speaker,244.8488,1.125,speaker,True,electronic device,230.0224,True
+spider,145.4778,6.8421,spider,True,animal,230.0224,False
+sponge,197.4762,4.6486,sponge,True,tool,230.0224,False
+spoon,189.7738,1.0811,spoon,True,tool,230.0224,True
+squirrel,224.7553,6.7692,squirrel,True,animal,230.0224,False
+stair,294.3333,1.2571,stair,True,furniture,230.0224,False
+starfish,208.4205,6.825,starfish,True,animal,230.0224,True
+steering wheel,250.0638,1.0857,steering_wheel,True,other,230.0224,False
+stick,231.2763,3.825,stick,True,other,230.0224,False
+sticker,166.6744,1.2703,sticker,True,other,230.0224,False
+stool,276.1304,1.4054,stool,True,furniture,230.0224,False
+stove,292.5926,1.2666,"stove1, stove2",True,electronic device,230.0224,True
+strainer,228.1125,1.3243,strainer,True,tool,230.0224,True
+strap,219.2206,1.2973,strap,True,tool,230.0224,False
+straw,183.4943,1.2105,straw2,True,tool,230.0224,False
+strawberry,164.8171,5.4737,strawberry,True,food,230.0224,False
+street light,315.8043,1.0541,streetlight,True,other,230.0224,False
+stroller,286.3125,1.1944,stroller,True,vehicle,230.0224,False
+suitcase,271.6596,1.0526,suitcase,True,container,230.0224,False
+sunflower,227.2159,6.7,sunflower,True,other,230.0224,False
+sweater,261.0233,1.3429,sweater,True,clothing,230.0224,False
+swing,297.3556,1.3846,swing,True,other,230.0224,False
+switch,184.4375,1.3333,switch,True,other,230.0224,False
+table,306.7391,1.4,table,True,furniture,230.0224,True
+tablecloth,293.1905,1.2051,tablecloth,True,home decor,230.0224,False
+tablet,230.8617,1.2895,tablet,True,electronic device,230.0224,False
+tag,163.5761,1.3333,tag,True,other,230.0224,False
+tape,184.2024,1.1538,tape,True,other,230.0224,False
+tarp,316.9167,1.0263,tarp,True,clothing,230.0224,False
+teapot,229.9634,1.2778,teapot,True,container,230.0224,True
+teddy bear,244.2609,1.2,teddy_bear,True,other,230.0224,True
+tent,323.5778,1.5135,tent,True,tool,230.0224,True
+thermos,231.6364,1.1842,thermos,True,container,230.0224,False
+thermostat,202.9186,1.3333,thermostat,True,other,230.0224,False
+tiger,311.625,6.973,tiger,True,animal,230.0224,True
+toaster oven,251.6196,1.4211,toaster_oven,True,electronic device,230.0224,False
+toilet,286.6667,1.1176,toilet,True,furniture,230.0224,False
+tomato,194.5638,5.2703,tomato,True,food,230.0224,False
+tongs,223.8646,1.1176,tongs,True,tool,230.0224,False
+toothbrush,199.9659,1.2105,toothbrush,True,tool,230.0224,False
+toothpaste,198.7805,1.3684,toothpaste,True,other,230.0224,False
+towel,266.837,1.2286,towel,True,home decor,230.0224,True
+tractor,370.0222,1.2368,tractor,True,vehicle,230.0224,True
+trampoline,331.6538,1.3421,trampoline,True,other,230.0224,False
+trash can,283.1222,1.3333,trashcan,True,container,230.0224,True
+tray,249.5244,1.3143,tray,True,container,230.0224,True
+tree,358.1705,6.6923,tree,True,other,230.0224,False
+triangle,203.1176,1.4103,triangle,True,other,230.0224,False
+tricycle,283.4643,1.2895,tricycle,True,vehicle,230.0224,True
+tripod,267.9348,1.1892,tripod,True,tool,230.0224,True
+truck,379.9375,1.1892,truck,True,vehicle,230.0224,True
+tupperware,223.1087,1.3421,tupperware,True,container,230.0224,False
+turtle,235.3295,6.9744,turtle,True,animal,230.0224,True
+umbrella,263.6196,1.2308,umbrella,True,tool,230.0224,True
+utensil,242.6132,1.1393,"cooker, cookie_sheet, funnel, juicer1",False,tool,230.0224,True
+vacuum cleaner,281.4,1.4595,vacuum,True,electronic device,230.0224,True
+van,371.2889,1.5263,van,True,vehicle,230.0224,False
+vegetable,200.75,5.5135,vegetable,True,food,230.0224,True
+vent,243.5625,1.2632,vent,True,other,230.0224,False
+video game,219.7838,1.7838,videogame,True,other,230.0224,False
+wallet,204.5222,1.3243,wallet,True,container,230.0224,True
+washing machine,298.6023,1.1892,washing_machine,True,electronic device,230.0224,True
+watch,183.7935,1.6923,watch,True,clothing,230.0224,True
+water gun,230.6951,1.1316,squirt_gun,True,other,230.0224,False
+watering can,246.0476,1.2703,watering_can,True,tool,230.0224,False
+watermelon,244.4896,5.0769,watermelon,True,food,230.0224,False
+whale,398.7766,6.8684,whale,True,animal,230.0224,False
+wheel,265.7553,1.4359,wheel,True,other,230.0224,True
+whisk,213.375,1.2973,whisk,True,tool,230.0224,False
+whiteboard,304.9889,1.2564,whiteboard,True,other,230.0224,False
+window,283.3977,1.4103,window,True,other,230.0224,False
+window sill,267.8293,1.4865,windowsill,True,furniture,230.0224,False
+wood,272.0652,4.5385,wood,True,other,230.0224,False
+xylophone,271.9268,1.425,xylophone,True,other,230.0224,False
+yogurt,194.5893,3.8108,yogurt,True,food,230.0224,False
+zebra,325.2778,6.8974,zebra,True,animal,230.0224,False

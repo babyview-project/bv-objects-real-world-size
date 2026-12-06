@@ -29,11 +29,14 @@ analysis/
 export/
   export_data.py                builds data/private/ from the object-detection repo's outputs (lab server only)
   export_realworld_size.py      adds boxes_depth.parquet and dino_sums.npz (lab server only)
+  export_realworld_size_expanded.py   the same for the expanded set, 395 categories (data/private/expanded/; lab only)
 pipeline/                       provenance copies of the preprocessing scripts; not runnable here (see pipeline/README.md)
 data/
   included_categories_qwen_core.txt   the 150 main-set categories
   category_domains_things27.csv       their THINGS-27 domains
   realworld_size_ratings.csv          their THINGSplus real-world size ratings
+  included_categories_expanded.txt    the 395-category expanded set (main set + exact THINGS matches; see the report)
+  realworld_size_ratings_expanded.csv its THINGSplus ratings
   private/                            frame and box tables (git-ignored; lab only; see Data)
 results/
   realworld_size/               real-world size tables (claims.csv: estimates and 95% CIs for the abstract numbers)
@@ -61,6 +64,9 @@ python analysis/realworld_size.py analyze  # ~5 min
 python analysis/realworld_size.py claims   # ~10 min (bootstraps)
 python analysis/realworld_size_figures.py
 python analysis/realworld_size_age.py
+# the same on the expanded set (395 categories): results/realworld_size_expanded/, figures/realworld_size_expanded/
+python export/export_realworld_size_expanded.py   # lab server only, ~5 min (already done)
+RWS_SET=expanded python analysis/realworld_size.py analyze   # then claims, realworld_size_age.py, realworld_size_figures.py
 
 # age changes
 python analysis/age_scene.py               # ~15 min (frame-level fixed-effects models)

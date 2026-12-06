@@ -129,7 +129,7 @@ Near and far, and large and small on screen, are median splits within each categ
 categories.
 - The relationship was weaker in near views than in far views (difference 0.07 [0.02, 0.12]).
 - It did not differ between large and small views (0.03 [−0.02, 0.08]).
-- It did not differ between younger and older children (−0.01 [−0.04, 0.02]).
+- It did not differ between younger and older children (−0.01 [−0.03, 0.02]).
 
 We also computed it for each child separately, using the 32 children with at least 30 categories. Every one of them was
 positive (mean rho = 0.24, and 0.14 [0.13, 0.15] with all controls).
@@ -157,7 +157,62 @@ the same category stayed at similar distances (median change −0.1% per year ac
 
 So as children grow, the rooms they see get deeper, but the objects they look at stay about as close.
 
-## 8. What we can and cannot say
+## 8. Expanded category set: 395 categories
+
+The 150 main-set categories were chosen for the manuscript's comparisons across datasets: each needed at least 30
+exemplars in BabyView, VEDB, THINGS, LVIS and ImageNet. That rule drops categories children see all the time. *Book*, the
+most frequent category in BabyView (449,173 boxes), is out because THINGS has only 13 book images and ImageNet has no
+book class. This project uses BabyView only, so we reran every analysis on a larger set
+(`export/export_realworld_size_expanded.py`; `RWS_SET=expanded`). It keeps the 150 and adds every other Qwen category
+that matches a THINGS concept by name (so it has its own size rating), was seen by at least 20 children in at least
+500 boxes, did not fail the crowd check of Qwen's names (precision ≤ .50; this drops, e.g., car, train, duck, bird,
+elephant and shoe), and is not a body part or a person. That adds 245 categories, 395 in all, with 8,368,716 boxes in
+1,009,713 frames. Size groups are thirds of the 395 (small 115–217, medium 217–264, big 265–399), so they are not the
+same groups as before.
+
+| | 150 categories | 395 categories |
+|---|---|---|
+| distance, big / small (children) | 1.69× [1.53, 1.86] | 2.16× [1.97, 2.34] |
+| distance, big / medium | 1.03× [0.94, 1.12] | 1.52× [1.40, 1.65] |
+| share of the frame, big / small | 8.2× [7.1, 9.4] | 8.4× [7.4, 9.5] |
+| views within 0.5 m, small − big | 9 points [6.5, 11.7] | 14 points [12.5, 16.5] |
+| share of the frame within 0.5 m: small, big | 3.6%, 36% | 2.3%, 31% |
+| Spearman, size vs distance (categories, real) | .44 [.29, .58] | .54 [.45, .61] |
+| Spearman, size vs visual size (real) | .71 [.61, .78] | .72 [.65, .77] |
+| RDM ~ size difference, no controls | .27 [.19, .36] | .36 [.31, .41] |
+| RDM, all controls | .14 [.08, .20] | .19 [.14, .23] |
+| RDM, pairs within a domain (all formats) | .14 [−.01, .29] | .12 [.02, .22] |
+| RDM, pairs within a domain (real) | .21 [.07, .35] | .20 [.12, .28] |
+| children with ≥ 30 categories, all positive | 32, mean .24 (controls .14) | 34, mean .31 (controls .18) |
+| wild and farm animals, share depicted | 17 categories, 64–99.6% | 32 categories, 64–99.9% |
+
+Every result holds, and most get stronger with tighter CIs:
+- **Distance now rises at every step.** With 150 categories medium and big objects were at the same distance; with 395
+  big objects are 1.5 times as far as medium ones. Many of the new big categories are fixtures seen across the room
+  (window, door, railing, fence).
+- **Small objects come close but stay small** even more clearly: within 0.5 m they fill 2.3% of the frame, against 31%
+  for big objects.
+- **The 15 new animals** (zebra, giraffe, fox, panda, whale, ...) are 85–99.9% depictions, like the old ones. Vehicles as
+  a whole are now 65% depicted rather than 88%, because strollers (28% depicted, 25k boxes) and scooters are mostly real.
+- **The embedding result** is larger, and the within-domain test now excludes zero for all formats too.
+- **Age.** Scene depth still grows with age while object distance does not, except that small objects got closer
+  with age (−8.5% per year [−14.1, −2.6]); medium and big did not change. This was not seen with 150 categories
+  (−3.7% [−9.7, +2.8]).
+- **Book** is a medium object (rating 229). It is 0.83 m away at the median, within 0.5 m in 29% of views, and then fills
+  13% of the frame. Leaving it out barely changes the medium group (1.19 vs 1.27 m).
+
+Limits of the larger set:
+- **The 245 new categories were never checked by raters.** If they are like the 181 we rated, about one in six would
+  fail. The 25 that failed are out.
+- **Outdoor categories are back** (tree, bush, fence, grass, street light; the main set dropped them only because a domain
+  of two could not be analyzed). Some ratings fit the view poorly: *grass* is rated small (143, a blade) but fills 29% of
+  the frame.
+- **110 of the 395 categories have no THINGS-27 domain** ("other"). They count as different domains in the domain
+  control, and the within-domain test leaves them out.
+
+Results: `results/realworld_size_expanded/`; figures: `figures/realworld_size_expanded/`.
+
+## 9. What we can and cannot say
 
 - **Distances** depend on the camera's specified focal length. Comparisons between size groups do not.
 - **DINOv3 describes the images, not children's representations.** We say "embeddings of children's views".
@@ -176,4 +231,5 @@ So as children grow, the rooms they see get deeper, but the objects they look at
 | RDM results | `rdm_size.csv`, `rdm_size_controls.csv`, `rdm_slice_agreement.csv` |
 | Age | `development.csv`, `age_diagnostics.csv`, `age_by_category.csv`, `age_category_share.csv` |
 | Size ratings per category | `data/realworld_size_ratings.csv` |
+| Expanded set (395 categories) | `data/included_categories_expanded.txt`, `data/realworld_size_ratings_expanded.csv`, `results/realworld_size_expanded/`, `figures/realworld_size_expanded/` |
 | Data (lab only) | `data/private/boxes_depth.parquet`, `data/private/dino_sums.npz`, built by `export/export_realworld_size.py` |

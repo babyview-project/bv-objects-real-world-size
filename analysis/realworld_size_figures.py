@@ -19,7 +19,7 @@ from matplotlib.lines import Line2D
 
 import realworld_size as W
 
-OUT = W.ROOT / "figures" / "realworld_size"; OUT.mkdir(parents=True, exist_ok=True)
+OUT = W.FIG; OUT.mkdir(parents=True, exist_ok=True)
 INK, MUTED, FAINT, BASELINE = "#222222", "#6a6a6a", "#d9d9d9", "#9e9e9e"
 DS_COLOR = {"bv": "#1F5CA8"}
 GROUPS = ["small", "medium", "big"]
@@ -217,13 +217,13 @@ def main():
         for c in lab:
             if c in C.index:
                 ax.annotate(c, (C.at[c, "size"], C.at[c, col]), xytext=(4, 3), textcoords="offset points", fontsize=7.5, color=MUTED)
-        if lg:
+        if lg or C[col].max() > 5:                                      # expanded set: outdoor categories reach ~15 m
             ax.set_yscale("log")
         ax.set_xlabel("real-world size rating (THINGSplus, 0–520)"); ax.set_ylabel(yl)
     S = pd.read_csv(W.RES / "size_correlations.csv")
     r = lambda m: S[(S.boxes == "all formats") & (S.measure == m)].iloc[0]
     for ax, m in ((axs[0], "dist_m"), (axs[1], "area_pct")):
-        x = r(m); ax.set_title(f"ρ = {x.rho_size:.2f} [{x.lo:.2f}, {x.hi:.2f}], 150 categories")
+        x = r(m); ax.set_title(f"ρ = {x.rho_size:.2f} [{x.lo:.2f}, {x.hi:.2f}], {len(C)} categories")
     h = [Line2D([], [], marker="o", ls="", color=GC[g], label=f"{g}") for g in GROUPS] + \
         [Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=MUTED, label="mostly depicted (> 50%)")]
     axs[1].legend(handles=h, loc="lower right", fontsize=8)
@@ -233,7 +233,7 @@ def main():
 
     # ---- Fig 4: depiction of vehicles and animals ---------------------------------------------------------
     V = pd.read_csv(W.RES / "depicted_vehicles_animals.csv", index_col=0).sort_values("depicted")
-    fig, ax = plt.subplots(figsize=(6.2, 6))
+    fig, ax = plt.subplots(figsize=(6.2, 6 if len(V) <= 30 else .19 * len(V) + 2))     # taller for the expanded set
     y = np.arange(len(V))
     for i, (c, rr) in enumerate(V.iterrows()):
         ax.plot([0, 100 * rr.depicted], [i, i], color=FAINT, lw=1.5, zorder=1)
@@ -244,7 +244,8 @@ def main():
     ax.set_title("Vehicles and wild / farm animals are seen as depictions")
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color=GC[g], label=g) for g in GROUPS], title="real-world size",
               loc="upper center", fontsize=8, title_fontsize=8, bbox_to_anchor=(.45, -.13), ncol=3)
-    fig.text(.5, -.1, "Text = median distance and share of the frame (all formats). Small-object third: 0.76 m, 1.0%.",
+    st = pd.read_csv(W.RES / "claims.csv").set_index("claim").loc["small tertile: distance m / area % (all formats, pooled median)"]
+    fig.text(.5, -.1, f"Text = median distance and share of the frame (all formats). Small-object third: {st.est:.2f} m, {st.lo:.1f}%.",
              ha="center", fontsize=8, color=MUTED)
     fig.tight_layout(); save(fig, "fig4_depictions")
 
@@ -257,7 +258,7 @@ def main():
     ax0 = fig.add_axes([.06, .1, .34, .74]); ax1 = fig.add_axes([.6, .14, .36, .7])
     iu = np.triu_indices(len(D), 1); v = D[iu]
     im = ax0.imshow(D, cmap="Blues_r", vmin=np.percentile(v, 2), vmax=np.percentile(v, 98))
-    ax0.set_xticks([]); ax0.set_yticks([]); ax0.set_title("DINOv3 RDM, 150 categories\nordered by real-world size")
+    ax0.set_xticks([]); ax0.set_yticks([]); ax0.set_title(f"DINOv3 RDM, {len(cats)} categories\nordered by real-world size")
     ax0.set_xlabel("small  →  big"); ax0.set_ylabel("small  →  big")
     sz = R.loc[good, "size"].to_numpy()[o]
     cb = fig.colorbar(im, ax=ax0, fraction=.04, pad=.12, location="left"); cb.set_label("embedding distance (dark = similar)", fontsize=8)
@@ -303,9 +304,15 @@ def main():
         mean_se(ax, i, pc[col].mean(), pc[col].sem())
     ax.axhline(0, color=BASELINE, lw=.8); ax.set_xticks([0, 1], ["no controls", "controls"]); ax.set_xlim(-.6, 1.6); ax.set_ylim(-.08, .55)
     ax.set_title(f"Every child ({len(pc)} with ≥ 30 categories)"); ax.set_ylabel("Spearman ρ, one child's RDM")
+    RC = pd.read_csv(W.RES / "rdm_size_controls.csv").set_index("slice")
+    f2 = lambda x: f"{x:.2f}".replace("0.", ".").replace("-.", "−.")
+    dtxt = "; ".join(f"{nm} {f2(RC.at[k, 'rho_partial_all'])} [{f2(RC.at[k, 'lo'])}, {f2(RC.at[k, 'hi'])}]" for k, nm in
+                     (("far half - near half", "far − near (controls) ="), ("small on screen - large on screen", "small − large on screen"),
+                      ("older - younger", "older − younger")))
+    split = pd.read_csv(W.RES / "claims.csv").set_index("claim").at["age split (months): younger range / older range", "lo"]
     fig.text(.5, -.04, "Left: ±1 SE (bootstrap over categories, 2,000 draws; CI / 3.92). Near / far, large / small: within-category median splits; "
-             "younger / older: split at 17.3 months.\nFar − near (controls) = .07 [.02, .12]; small − large on screen .03 [−.02, .08]; "
-             "older − younger −.01 [−.04, .02]. Right: dots = children, line = mean ± 1 SE.", ha="center", fontsize=8, color=MUTED)
+             f"younger / older: split at {split:.1f} months.\n{dtxt[0].upper() + dtxt[1:]}. Right: dots = children, line = mean ± 1 SE.",
+             ha="center", fontsize=8, color=MUTED)
     fig.tight_layout(); save(fig, "fig6_robustness")
 
     # ---- Fig 7: age ---------------------------------------------------------------------------------------

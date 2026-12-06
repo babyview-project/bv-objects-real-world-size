@@ -1,0 +1,11 @@
+measure,group,pct_per_year,p,cells,children,coef
+ld,small,-8.4868,0.0056,392.0,35.0,
+ld,medium,0.2208,0.9328,393.0,35.0,
+ld,big,-0.548,0.7939,393.0,35.0,
+ld,"age_c:C(group, Treatment('small'))[T.big]",,0.0482,,,0.003
+ld,"age_c:C(group, Treatment('small'))[T.medium]",,0.0311,,,0.0033
+la,small,-2.4133,0.5523,392.0,35.0,
+la,medium,4.5772,0.2315,393.0,35.0,
+la,big,0.8364,0.7091,393.0,35.0,
+la,"age_c:C(group, Treatment('small'))[T.big]",,0.5637,,,0.0012
+la,"age_c:C(group, Treatment('small'))[T.medium]",,0.2245,,,0.0025

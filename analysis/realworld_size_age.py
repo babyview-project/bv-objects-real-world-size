@@ -50,7 +50,7 @@ def main():
     b["group"] = b.cat.map(R.group); b["month"] = np.floor(b.age_months)
     r = b[b.real]
     rows = []
-    S = pd.read_parquet(W.PRIV / "frames.parquet", columns=["child", "age_months", "scene_d", "nearest", "indoor"]).rename(columns={"child": "unit"})
+    S = pd.read_parquet(W.PRIV_BASE / "frames.parquet", columns=["child", "age_months", "scene_d", "nearest", "indoor"]).rename(columns={"child": "unit"})
     S = S.dropna(subset=["scene_d", "nearest"]); S["month"] = np.floor(S.age_months)
     us = S.groupby(["unit", "month"]).agg(scene=("scene_d", lambda v: np.log10(v).median()),
                                           nearest=("nearest", lambda v: np.log10(v).median()), n=("scene_d", "size")).reset_index()
@@ -68,7 +68,7 @@ def main():
     rows.append(dict(measure="visual size, within category", **fit(uc, "a")))
     fr = b.groupby(["unit", "month", "video_id", "frame_number"]).size().rename("n").reset_index()
     uf = fr.groupby(["unit", "month"]).agg(y=("n", lambda v: np.log10(v).mean()), k=("n", "size")).reset_index(); uf = uf[uf.k >= 20]
-    rows.append(dict(measure="main-set boxes per frame", **fit(uf, "y")))
+    rows.append(dict(measure=f"{W.SET}-set boxes per frame", **fit(uf, "y")))
     A = pd.DataFrame(rows); A.round(4).to_csv(W.RES / "age_diagnostics.csv", index=False)
     print(A.round(3).to_string(index=False))
 

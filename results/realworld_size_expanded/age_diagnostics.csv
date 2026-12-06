@@ -1,0 +1,11 @@
+measure,pct_per_year,lo,hi,p,children,cells
+scene depth (whole frame),9.8829,3.8911,16.2204,0.001,35,392
+nearest object,1.6242,-1.9078,5.2835,0.372,35,392
+"object distance, pooled over categories",-3.0271,-7.4201,1.5744,0.1938,35,393
+"object distance, within category",1.1954,0.2063,2.1943,0.0177,35,47668
+"object distance, within category, small",-2.2705,-3.9687,-0.5422,0.0102,35,12483
+"object distance, within category, medium",1.5736,0.0001,3.1719,0.05,35,17711
+"object distance, within category, big",3.4942,1.6975,5.3227,0.0001,35,17474
+"visual size, within category",-0.8323,-2.3883,0.7484,0.3003,35,47668
+expanded-set boxes per frame,10.7785,7.069,14.6165,0.0,35,392
+"object distance, within category, child-month means (conservative)",1.0294,-1.2525,3.3641,0.3796,35,393
