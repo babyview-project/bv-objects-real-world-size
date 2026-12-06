@@ -1,0 +1,11 @@
+measure,value
+frames,1026746.0
+hours (frames x 5 s),1426.036111111111
+children,35.0
+videos,7590.0
+age_min_months,5.716632443531828
+age_max_months,36.59958932238193
+objects (body parts excluded),13440302.0
+objects per frame (pooled),13.090191731937598
+share of frames with context labels,0.9836074355293325
+share of frames with depth,0.9999980520985716

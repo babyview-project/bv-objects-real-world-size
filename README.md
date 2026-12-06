@@ -14,6 +14,8 @@ separate from the BabyView objects manuscript (object-detection repo), which sha
 analysis/age_scene.py             age changes in every frame measure; context by age; does context explain them
 analysis/size_within_category.py  same objects smaller, or different objects? (within-category size by age)
 analysis/figures.py               figures/ from results/ (summary tables only)
+analysis/descriptives.py          hours, children, ages, objects, context coverage
+abstract/check_numbers.py         checks every number in the abstract against results/
 export/export_data.py             builds data/private/ from the object-detection repo's outputs (lab server only)
 pipeline/                         provenance copies of the preprocessing scripts (see pipeline/README.md)
 data/included_categories_qwen_core.txt   the 150 main-set categories
@@ -32,8 +34,13 @@ pip install -r requirements.txt
 python export/export_data.py          # once, on the lab server
 python analysis/age_scene.py          # ~15 min (frame-level fixed-effects models)
 python analysis/size_within_category.py
+python analysis/descriptives.py
 python analysis/figures.py            # reads results/ only
+python abstract/check_numbers.py      # 32 numbers in the abstract vs results/
 ```
+
+`results/detection_validation.csv` is the detection validation from the manuscript (Qwen vs trained coders' corrected
+boxes on BabyView frames; object-detection `annotation/gold_set/`, summary only).
 
 The ported analyses reproduce the original outputs exactly (checked 2026-12-05: every number in
 `results/*.csv` matches object-detection's `results/development/` and `results/bv_vedb_renamed/dev_size_summary.csv`
