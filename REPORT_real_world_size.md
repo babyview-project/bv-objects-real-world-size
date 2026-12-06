@@ -1,0 +1,179 @@
+# Real real-world size: how children experience objects of different real-world sizes
+
+This report walks through the analyses behind our VSS abstract on real-world size. Every number below comes from
+`analysis/realworld_size.py` and `analysis/realworld_size_age.py`, and every figure from `analysis/realworld_size_figures.py`.
+The figures show aggregates only: children appear as anonymous dots, and nothing shows a frame.
+
+## Summary
+
+Children learn how big objects are from their everyday experiences. But how big an object looks depends on how far away
+it is, and on whether it is the object itself or a depiction. We asked what children's experiences with objects of
+different real-world sizes actually look like.
+
+Big objects were farther from children than small objects, yet still took up much more of the frame. Small objects often
+came within reach, but even then stayed small in view. Vehicles and wild and farm animals were the exception: children
+saw them almost only as toys, books and screens. In DINOv3 embeddings of children's object views, categories closer in
+real-world size had more similar embeddings. This held after accounting for visual size, distance, animacy and semantic
+domain, and it held in every child. As children got older, the scenes they viewed became deeper, but objects of the same
+category stayed at similar distances.
+
+## 1. Data and pipeline
+
+We analyzed egocentric videos from the BabyView dataset: 35 children, 6–37 months, with frames sampled every 5 s
+(1,026,746 frames, about 1,426 hours of video). An open-vocabulary model (Qwen) detected and named objects in each
+frame and labeled each object as real or as a depiction (toy, picture, drawing, screen). We kept the 150 crowd-validated
+categories of our main set, which gave 4,943,338 detections in 942,520 frames.
+
+We estimated each object's distance with a monocular depth model (Depth Pro 2). Distance is the median depth over the
+central half of the box, scaled to the camera's specified focal length. Visual size is the box's share of the frame.
+
+For real-world size, we used adult ratings from THINGSplus (Stoinski et al., 2024). These rate each concept on a
+0–520 scale running from a grain of sand to a skyscraper. 139 of our 150 categories match a THINGS concept exactly; for
+the other 11, which are broad categories like *garment* or *utensil*, we took the median over the THINGS concepts mapped
+to them. We split the categories into thirds by rating:
+
+| | ratings | examples |
+|---|---|---|
+| small | 153–233 | eraser, spoon, cup, phone, sock |
+| medium | 235–266 | pot, backpack, pillow, laptop, cat |
+| big | 267–397 | chair, couch, bed, refrigerator, truck |
+
+Because the size ratings come from outside our data, "big objects are farther away" is not built in. It would be if we
+had estimated physical size from depth and box size.
+
+For embeddings, we used DINOv3 (ViT-B/16) on each box. A category's vector is the mean of its L2-normalized box
+vectors, and the representational dissimilarity matrix (RDM) is the cosine distance after z-scoring across categories.
+Animacy is the *animal* domain of the THINGS-27 domains we use in the manuscript.
+
+Unless noted, numbers for children use real objects only. We take each child's median, then average over children. Numbers
+for categories include all formats.
+
+## 2. Big objects are farther away, and still fill more of the view
+
+![distance and visual size](figures/realworld_size/fig1_distance_visual_size.png)
+
+Objects from the largest third of categories were farther away than objects from the smallest third (1.51 vs. 0.89 m;
+1.69× as far, 95% CI [1.53, 1.86]). Yet they took up eight times more of the frame (8.6% vs. 1.0%; 8.2×, [7.1, 9.4]).
+Medium and big objects were at about the same distance (1.47 vs. 1.51 m; ratio 1.03 [0.94, 1.12]), so the step in
+distance is between small objects and everything else. Visual size grew at every step.
+
+| | small | medium | big |
+|---|---|---|---|
+| distance (m) | 0.89 [0.82, 0.97] | 1.47 [1.36, 1.59] | 1.51 [1.39, 1.63] |
+| share of the frame | 1.0% [1.0, 1.1] | 2.3% [2.0, 2.7] | 8.6% [7.3, 9.9] |
+
+*Mean over 35 children, 95% CI.*
+
+The same pattern holds across individual categories:
+
+![categories](figures/realworld_size/fig3_categories.png)
+
+Across the 150 categories, real-world size was strongly related to visual size (Spearman's rho = 0.71 [0.64, 0.78])
+and more weakly to distance (rho = 0.35 [0.18, 0.50]; 0.44 [0.29, 0.58] for real objects only). The open dots are
+categories seen mostly as depictions. Several of them are big categories seen at about half a meter, which is what
+weakens the distance relation.
+
+## 3. Small objects come close, but stay small
+
+![near views](figures/realworld_size/fig2_near_views.png)
+
+Small objects were more often within 0.5 m of children (24% vs. 15% of views; difference 9 percentage points
+[6.5, 11.7]). But even then they filled only 3.5% of the frame [3.3, 3.8]. Big objects at the same range filled 36%,
+ten times more. A small object held close covers about as much of the view as a medium object at its usual distance.
+
+We expected small objects to vary more in how big they look, but they did not. The spread of visual size within a category
+was about the same for small objects as for big ones, or slightly smaller (10–90% range of log area: 1.16 small, 1.34
+medium, 1.31 big).
+
+## 4. The exceptions: vehicles and wild and farm animals are depictions
+
+![depictions](figures/realworld_size/fig4_depictions.png)
+
+Vehicles like buses, trucks, tractors and fire trucks were 97.7–99.6% depictions. They appeared at 0.44–0.75 m and
+filled 2.1–2.7% of the frame, about as close and as small as small objects (0.76 m and 1.0%, all formats). Wild and
+farm animals were 98–99.6% depictions. Not every vehicle or animal works this way: bicycles (29% depictions), shopping
+carts (76%) and tricycles (91%) were mostly real or mixed, and seen from 1.4–1.8 m, like other big things. Cats and dogs
+were only 64–65% depictions, because many of them are real pets. So for many big categories, what children see is the
+size of the toy, not the size of the real thing.
+
+## 5. Embeddings of children's views are organized by real-world size
+
+![RDM by size](figures/realworld_size/fig5_rdm_size.png)
+
+Categories closer in real-world size had more similar DINOv3 embeddings (Spearman's rho = 0.27 [0.19, 0.36], over
+11,175 category pairs; CI from a category bootstrap). The right panel shows embedding distance rising steadily with the
+size difference.
+
+Part of this could come from visual size and distance themselves, so we partialled out the pairwise differences in
+visual size, distance, animacy and semantic domain. The relationship persisted (rho = 0.14 [0.08, 0.20]), so about half
+of it is not carried by these cues. Restricting to pairs of categories in the same domain (e.g., furniture with
+furniture) and partialling out visual size and distance, the relationship held for real objects (rho = 0.21
+[0.07, 0.35]). It was not reliable with depictions included (rho = 0.14 [−0.01, 0.29]).
+
+## 6. The relationship holds across slices of the data and in every child
+
+![robustness](figures/realworld_size/fig6_robustness.png)
+
+| slice | rho, no controls | rho, all controls | rho, within domain |
+|---|---|---|---|
+| all | .27 [.19, .36] | .14 [.08, .20] | .14 [−.01, .29] |
+| real objects | .30 [.22, .39] | .14 [.08, .21] | .21 [.07, .35] |
+| far half of views | .30 [.22, .39] | .17 [.10, .24] | .15 [.01, .32] |
+| near half | .22 [.15, .30] | .10 [.04, .16] | .13 [−.01, .28] |
+| small on screen | .29 [.21, .38] | .15 [.08, .22] | .14 [.00, .30] |
+| large on screen | .25 [.18, .33] | .12 [.06, .18] | .11 [−.03, .27] |
+| younger (≤ 17.3 mo) | .26 [.19, .35] | .15 [.09, .21] | .15 [.01, .31] |
+| older (> 17.3 mo) | .27 [.19, .36] | .14 [.08, .21] | .16 [.01, .32] |
+
+Near and far, and large and small on screen, are median splits within each category, so both halves contain the same
+categories.
+- The relationship was weaker in near views than in far views (difference 0.07 [0.02, 0.12]).
+- It did not differ between large and small views (0.03 [−0.02, 0.08]).
+- It did not differ between younger and older children (−0.01 [−0.04, 0.02]).
+
+We also computed it for each child separately, using the 32 children with at least 30 categories. Every one of them was
+positive (mean rho = 0.24, and 0.14 [0.13, 0.15] with all controls).
+
+## 7. Development: deeper scenes, same objects
+
+![age](figures/realworld_size/fig7_age.png)
+
+We expected older children, who move around more, to see objects from farther away. We did not find that. Within
+children, the distance of real objects did not change with age in any size group (−3.7%, −2.5% and −3.1% per year; CIs
+from about −10% to +3%). Visual size did not change either (−2.1%, +3.1% and +4.1% per year; CIs from about −9% to +13%).
+
+Since this surprised us, we checked whether the analysis can detect age changes at all.
+
+![age diagnostics](figures/realworld_size/fig8_age_diagnostics.png)
+
+It can. In the same frames, the scenes children viewed became deeper with age (median depth of the whole frame:
++9.9% per year within children [3.9, 16.2]). But objects did not follow. Looking at each category on its own, objects of
+the same category stayed at similar distances (median change −0.1% per year across 95 categories [−1.5, +1.5]; 45 of
+95 categories got farther). What changed was the mix:
+- Older children saw about 10% more objects per frame each year.
+- A few frequent, distant categories lost share (curtains, ceiling lights, plants, chairs), and nearby ones gained
+  (tables, cups, pillows, phones). This fits younger infants lying down or being carried and looking up at the room,
+  and older children sitting at tables with objects in hand.
+
+So as children grow, the rooms they see get deeper, but the objects they look at stay about as close.
+
+## 8. What we can and cannot say
+
+- **Distances** depend on the camera's specified focal length. Comparisons between size groups do not.
+- **DINOv3 describes the images, not children's representations.** We say "embeddings of children's views".
+- **The size ratings come from adults** and describe the concept, not the particular objects children saw.
+- **Detections are Qwen's,** and so is the real-vs-depiction label.
+- **Mobility:** we did not measure it, so the age results cannot speak to it directly.
+
+## Files
+
+| What | Where |
+|---|---|
+| Analyses | `analysis/realworld_size.py` (`analyze`, `claims`), `analysis/realworld_size_age.py` |
+| Figures | `analysis/realworld_size_figures.py` → `figures/realworld_size/` |
+| Every number in the abstract, with its CI | `results/realworld_size/claims.csv` |
+| Size groups, category stats, depictions | `size_groups.csv`, `size_correlations.csv`, `category_stats_{real,all}.csv`, `depicted_vehicles_animals.csv`, `domains.csv` |
+| RDM results | `rdm_size.csv`, `rdm_size_controls.csv`, `rdm_slice_agreement.csv` |
+| Age | `development.csv`, `age_diagnostics.csv`, `age_by_category.csv`, `age_category_share.csv` |
+| Size ratings per category | `data/realworld_size_ratings.csv` |
+| Data (lab only) | `data/private/boxes_depth.parquet`, `data/private/dino_sums.npz`, built by `export/export_realworld_size.py` |
