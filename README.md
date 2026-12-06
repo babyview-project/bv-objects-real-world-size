@@ -13,12 +13,15 @@ separate from the BabyView objects manuscript (object-detection repo), which sha
 ```text
 analysis/age_scene.py             age changes in every frame measure; context by age; does context explain them
 analysis/size_within_category.py  same objects smaller, or different objects? (within-category size by age)
+analysis/figures.py               figures/ from results/ (summary tables only)
 export/export_data.py             builds data/private/ from the object-detection repo's outputs (lab server only)
 pipeline/                         provenance copies of the preprocessing scripts (see pipeline/README.md)
 data/included_categories_qwen_core.txt   the 150 main-set categories
 data/category_domains_things27.csv       their THINGS-27 domains
 data/private/                     frame and box tables (git-ignored; lab only)
 results/                          outputs of analysis/
+figures/                          fig1 age changes, fig2 activities by age, fig3 size by activity,
+                                  fig4 age change with and without context, fig5 size change per category
 abstract/                         abstract draft and the numbers behind it
 ```
 
@@ -29,6 +32,7 @@ pip install -r requirements.txt
 python export/export_data.py          # once, on the lab server
 python analysis/age_scene.py          # ~15 min (frame-level fixed-effects models)
 python analysis/size_within_category.py
+python analysis/figures.py            # reads results/ only
 ```
 
 The ported analyses reproduce the original outputs exactly (checked 2026-12-05: every number in

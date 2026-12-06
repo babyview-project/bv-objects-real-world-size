@@ -109,7 +109,7 @@ def main():
     # scene by activity (frames pooled within child, mean over children)
     acts = f.Activity.value_counts(); acts = acts[acts >= 5000].index
     sa = f[f.Activity.isin(acts)].groupby(["unit", "Activity"])[["size_pct", "log_scene", "log_nearest", "truncated", "n_obj"]].mean()
-    sa = sa.groupby("Activity").agg(["mean", "count"]); sa.to_csv(RES / "scene_by_activity.csv")
+    sa = sa.groupby("Activity").agg(["mean", "sem", "count"]); sa.to_csv(RES / "scene_by_activity.csv")
     print("\nscene by activity\n", sa.xs("mean", axis=1, level=1).assign(scene_m=lambda d: np.exp(d.log_scene), nearest_m=lambda d: np.exp(d.log_nearest)).round(2).sort_values("size_pct").to_string())
 
     # 3 age effect with and without context (child fixed effects, clustered SE)
