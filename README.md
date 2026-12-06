@@ -1,7 +1,7 @@
 # How objects in young children's views change from 5 to 36 months
 
 Code and data for the VSS 2026 abstract *Fewer, smaller and farther: how objects in young children's everyday views
-change from 5 to 36 months* (draft: `abstract/abstract_draft.md`).
+change from 5 to 36 months*.
 
 BabyView head-camera video from 35 children aged 5–36 months recorded at home. Objects were detected and named by
 Qwen3.8-27B in frames sampled every 5 s (body parts excluded), depth was estimated by Depth Pro 2, image clutter was
@@ -15,7 +15,7 @@ analysis/age_scene.py             age changes in every frame measure; context by
 analysis/size_within_category.py  same objects smaller, or different objects? (within-category size by age)
 analysis/figures.py               figures/ from results/ (summary tables only)
 analysis/descriptives.py          hours, children, ages, objects, context coverage
-abstract/check_numbers.py         checks every number in the abstract against results/
+analysis/check_abstract_numbers.py  checks every number in the abstract against results/
 export/export_data.py             builds data/private/ from the object-detection repo's outputs (lab server only)
 pipeline/                         provenance copies of the preprocessing scripts (see pipeline/README.md)
 data/included_categories_qwen_core.txt   the 150 main-set categories
@@ -24,7 +24,6 @@ data/private/                     frame and box tables (git-ignored; lab only)
 results/                          outputs of analysis/
 figures/                          fig1 age changes, fig2 activities by age, fig3 size by activity,
                                   fig4 age change with and without context, fig5 size change per category
-abstract/                         abstract draft and the numbers behind it
 ```
 
 ## Run
@@ -36,7 +35,7 @@ python analysis/age_scene.py          # ~15 min (frame-level fixed-effects model
 python analysis/size_within_category.py
 python analysis/descriptives.py
 python analysis/figures.py            # reads results/ only
-python abstract/check_numbers.py      # 32 numbers in the abstract vs results/
+python analysis/check_abstract_numbers.py  # 32 numbers in the abstract vs results/
 ```
 
 `results/detection_validation.csv` is the detection validation from the manuscript (Qwen vs trained coders' corrected

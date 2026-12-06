@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check every number in the abstract (abstract_draft.md) against results/. Prints one line per number and exits 1 on
-any mismatch.  python abstract/check_numbers.py
+"""Check every number in the VSS abstract against results/ (numbers as written in the abstract are listed below).
+Prints one line per number and exits 1 on any mismatch.  python analysis/check_abstract_numbers.py
 """
 import sys
 from pathlib import Path
