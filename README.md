@@ -25,6 +25,7 @@ analysis/
   realworld_size_rdm_animacy.py RDM ~ size among inanimate objects vs animals
   realworld_size_human_sim.py   DINOv3 RDM vs THINGS odd-one-out similarity; size beyond it
   realworld_size_fig10.py       fig10: animacy and human similarity
+  realworld_size_fig11.py       fig11: size-difference, DINOv3 and human matrices side by side; worked example
   realworld_size_figures.py     figures/realworld_size/ fig1-7
   age_scene.py                  age changes in every frame measure; context by age; does context explain them
   size_within_category.py       same objects smaller, or different objects? (within-category size by age)
@@ -81,6 +82,7 @@ OMP_NUM_THREADS=1 python analysis/realworld_size_rdm_tests.py   # ~5 min; permut
 python analysis/realworld_size_rdm_animacy.py
 python analysis/realworld_size_human_sim.py
 python analysis/realworld_size_fig10.py
+python analysis/realworld_size_fig11.py
 
 # age changes
 python analysis/age_scene.py               # ~15 min (frame-level fixed-effects models)

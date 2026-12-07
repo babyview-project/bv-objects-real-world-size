@@ -1,7 +1,9 @@
 # Real real-world size: how children experience objects of different real-world sizes
 
-This report walks through the analyses behind our VSS abstract on real-world size. Every number below comes from
-`analysis/realworld_size.py` and `analysis/realworld_size_age.py`, and every figure from `analysis/realworld_size_figures.py`.
+This report walks through the analyses behind our VSS abstract on real-world size: what was computed, why, and what
+each result does and does not show. Every number comes from the scripts in `analysis/` (each section names its own;
+the Files table lists them all), and every figure from `analysis/realworld_size_figures.py` or, for fig9–11, the
+scripts named in Section 5.
 The figures show aggregates only: children appear as anonymous dots, and nothing shows a frame.
 
 ## Summary
@@ -42,9 +44,10 @@ to them. We split the categories into thirds by rating:
 Because the size ratings come from outside our data, "big objects are farther away" is not built in. It would be if we
 had estimated physical size from depth and box size.
 
-For embeddings, we used DINOv3 (ViT-B/16) on each box. A category's vector is the mean of its L2-normalized box
-vectors, and the representational dissimilarity matrix (RDM) is the cosine distance after z-scoring across categories.
-Animacy is the *animal* domain of the THINGS-27 domains we use in the manuscript.
+For embeddings, each box was cut out of its frame, resized by the model's image processor, and passed through DINOv3
+ViT-B/16 (`facebook/dinov3-vitb16-pretrain-lvd1689m`, trained on web images, not on BabyView); we keep the 768-d CLS
+(pooler) output. Section 5 explains how these become a category-by-category dissimilarity matrix (RDM). Animacy is the
+*animal* domain of the THINGS-27 domains we use in the manuscript.
 
 Unless noted, numbers for children use real objects only. We take each child's median, then average over children. Numbers
 for categories include all formats.
@@ -101,31 +104,115 @@ as depictions (Section 8 shows the same with 395 categories).
 
 ## 5. Embeddings of children's views are organized by real-world size
 
+**The question.** When a vision model looks at the objects children actually see, do categories of similar real-world
+size end up with similar embeddings? If so, children's views carry real-world size in their visual features, not only
+through how big or how far objects are. The answer is yes, modestly: Spearman's rho = 0.27 across category pairs, and
+about half of that survives every control we could build. The rest of this section explains what is computed, then the
+results, then two checks (animacy and human similarity judgments).
+
+### 5.1 What the RDM is
+
+The RDM is a 150 × 150 table with one cell per pair of categories, holding how different the two categories' average
+DINOv3 vectors are. It is built in four steps (`rdm()` and `_mats()` in `analysis/realworld_size.py`):
+
+1. **One vector per box.** Each box's 768-d DINOv3 vector is scaled to length 1, so every box counts equally.
+2. **One vector per category.** Average the box vectors of a category over all children and boxes (all formats, real
+   and depicted; the "real" slice uses real boxes only). Categories need at least 20 boxes. Result: 150 × 768.
+3. **Z-score each dimension across categories.** Each of the 768 dimensions has its mean over the 150 categories
+   subtracted and is divided by its SD. This removes what every category shares (e.g., "a crop from a home video"), so
+   distances reflect how categories differ from each other.
+4. **Cosine distance between every pair**: 1 − cos(angle) between the two z-scored vectors (0 = same direction, 1 =
+   unrelated, 2 = opposite).
+
+```text
+e_box  = DINOv3 CLS vector / its length
+m_c    = mean of e_box over the boxes of category c
+z_c    = (m_c − mean over categories) / SD over categories        (per dimension)
+D_ij   = 1 − (z_i · z_j) / (|z_i| |z_j|)
+```
+
+The RDM has 150 × 149 / 2 = 11,175 distinct pairs. Every test below is a correlation over those 11,175 numbers.
+
+Two points matter for reading it. The crop is resized to a fixed input size, so DINOv3 is never told how big the box was
+on screen; visual size can only leak in through resolution, blur and how much surrounding context is in the box. And
+DINOv3 was trained on adult web images: the RDM reflects both children's views and what this model does with them
+(Section 9).
+
+**A worked example**, six categories from the real matrices (`analysis/realworld_size_fig11.py` prints them). Size
+ratings: spoon 190, cup 210, cat 246, pillow 257, chair 290, couch 326.
+
+| DINOv3 distance | spoon | cup | pillow | cat | chair | couch |
+|---|---|---|---|---|---|---|
+| spoon | 0 | **0.64** | 1.15 | 1.03 | 1.21 | 1.36 |
+| cup | 0.64 | 0 | 1.15 | 1.17 | 1.11 | 1.21 |
+| pillow | 1.15 | 1.15 | 0 | 0.93 | 0.84 | **0.41** |
+| cat | 1.03 | 1.17 | 0.93 | 0 | 1.13 | 1.08 |
+| chair | 1.21 | 1.11 | 0.84 | 1.13 | 0 | **0.63** |
+| couch | 1.36 | 1.21 | 0.41 | 1.08 | 0.63 | 0 |
+
+| size difference (rating points) | spoon | cup | pillow | cat | chair | couch |
+|---|---|---|---|---|---|---|
+| spoon | 0 | 20 | 67 | 56 | 100 | 136 |
+| cup | 20 | 0 | 47 | 36 | 80 | 116 |
+| pillow | 67 | 47 | 0 | 11 | 33 | 69 |
+| cat | 56 | 36 | 11 | 0 | 44 | 80 |
+| chair | 100 | 80 | 33 | 44 | 0 | 36 |
+| couch | 136 | 116 | 69 | 80 | 36 | 0 |
+
+Spoon–cup and chair–couch are close in size and close in DINOv3; spoon–couch is far on both. Pillow–couch is the
+closest DINOv3 pair, which likely also reflects shared material and setting (soft furnishings, often in the same crop):
+this is why the controls below matter. Cat is mid-sized but far from everything, because animacy dominates.
+
+![the three matrices](figures/realworld_size/fig11_matrices.png)
+
+*Figure 11. All 150 categories sorted by size rating (smallest top-left); each cell shown as its rank within its own
+matrix, since every test is a rank correlation. The size-difference matrix is a smooth gradient by construction. DINOv3
+shows a faint version of it (darker near the diagonal, lighter in the small × big corners). The human matrix
+(Section 5.5) shows category blocks with little size gradient.*
+
+### 5.2 How size structure is tested
+
+The test lines up the DINOv3 RDM with a size-difference matrix, pair by pair, and asks whether they rank together.
+
+1. **Size-difference matrix.** For every pair, |size_i − size_j| in THINGSplus rating points. The predictor is
+   continuous; the small / medium / big thirds are used only for distance and visual size (Sections 2–4).
+2. **RSA correlation.** Spearman's rho between the 11,175 off-diagonal pairs of the two matrices.
+3. **Control matrices**, built the same way, one cell per pair:
+   - visual size: |median log box area_i − median log box area_j|
+   - distance: |median log distance_i − median log distance_j|
+   - animacy: 1 if one category is an animal and the other is not, else 0
+   - domain: 1 if the THINGS-27 domains differ, else 0
+   - depiction: |share of boxes depicted_i − share depicted_j| (Qwen's per-box format label)
+   - human similarity (Section 5.5): the human RDM itself
+4. **Partial correlation.** Rank every matrix's pairs, regress the control ranks out of both the DINOv3 ranks and the
+   size ranks, and correlate the residuals. This asks: among pairs that differ equally in visual size, distance and so
+   on, are those closer in real-world size still closer in DINOv3?
+5. **p-values by permutation (Mantel test**; `analysis/realworld_size_rdm_tests.py`). The pairs are not independent
+   (each category is in 149 of them), so ordinary p-values would be far too small. We shuffle the category labels of the
+   DINOv3 RDM (rows and columns together) 10,000 times, keep the predictor and controls fixed, and recompute rho. The
+   null's 97.5th percentile is about 0.02. p = (shuffles ≥ observed + 1) / 10,001, one-sided; p < .0001 means no
+   shuffle reached the observed value, the smallest p 10,000 shuffles can give.
+6. **Confidence intervals** resample categories (not pairs) with replacement, 2,000 times.
+
+### 5.3 Results
+
 ![RDM by size](figures/realworld_size/fig5_rdm_size.png)
 
-Categories closer in real-world size had more similar DINOv3 embeddings (Spearman's rho = 0.27 [0.19, 0.36], over
-11,175 category pairs; CI from a category bootstrap). The right panel shows embedding distance rising steadily with the
-size difference.
+Categories closer in real-world size had more similar DINOv3 embeddings (rho = 0.27 [0.19, 0.36]). The right panel of
+Figure 5 shows embedding distance rising steadily with the size difference.
 
-Part of this could come from visual size and distance themselves, so we partialled out the pairwise differences in
-visual size, distance, animacy and semantic domain. The relationship persisted (rho = 0.14 [0.08, 0.20]), so about half
-of it is not carried by these cues. Restricting to pairs of categories in the same domain (e.g., furniture with
-furniture) and partialling out visual size and distance, the relationship held for real objects (rho = 0.21
-[0.07, 0.35]). It was not reliable with depictions included (rho = 0.14 [−0.01, 0.29]).
-
-**The measure.** The predictor is continuous: for every pair of categories, the absolute difference in THINGSplus size
-ratings, correlated (Spearman) with the pair's DINOv3 embedding distance. Controls are pairwise differences, and their
-ranks are regressed out of both (a partial correlation of RDMs). The size thirds are used only for distance and visual
-size (Sections 2–4).
-
-**Permutation tests** (`analysis/realworld_size_rdm_tests.py`). Shuffling the category labels of the RDM (rows and
-columns together, 10,000 times) gives a null whose 97.5th percentile is about 0.02. The observed values are far above
-it: 0.27 without controls and 0.14 with all controls, both p < .0001 (the smallest p 10,000 permutations can give).
+Part of this could come from what children see rather than from size itself: big objects fill more of the view (Section
+2), so DINOv3 could be grouping categories by apparent size. We therefore partialled out the pairwise differences in
+visual size, distance, animacy and semantic domain. The relationship persisted (rho = 0.14 [0.08, 0.20]; Figure 5's
+"with controls"), so about half of it is not carried by these cues. Restricting to pairs of categories in the same
+domain (e.g., furniture with furniture) and partialling out visual size and distance, the relationship held for real
+objects (rho = 0.21 [0.07, 0.35]). It was not reliable with depictions included (rho = 0.14 [−0.01, 0.29]).
 
 ![controls](figures/realworld_size/fig9_rdm_controls.png)
 
-**Depiction.** Toy and picture vehicles and animals could carry part of the effect, so we added the pairwise difference
-in the share of a category's views that are depictions (Qwen's per-box label) as a further control.
+**Depiction.** Toy and picture vehicles and animals could carry part of the effect (a toy truck and a toy cat look more
+alike than a truck and a cat), so we added the pairwise difference in the share of a category's views that are
+depictions as a further control.
 
 | | categories | no controls | visual size | + distance | + animacy | + domain | + depiction |
 |---|---|---|---|---|---|---|---|
@@ -133,28 +220,71 @@ in the share of a category's views that are depictions (Qwen's per-box label) as
 | real objects | 147 | .30 | .18 | .15 | .15 | .14 | .14 |
 | categories ≤ 50% depicted | 116 | .35 | .19 | .14 | .14 | .13 | .14 |
 
-*Controls added in turn, left to right; every value p < .0001 by permutation.*
+*Controls added in turn, left to right; every value p < .0001 by permutation (`results/realworld_size/rdm_tests.csv`).*
 
 Visual size takes the largest share of the raw relationship. The depiction control lowers the all-formats value from
-0.14 to 0.11. It leaves real objects, and the categories seen mostly as real, at 0.14.
+0.14 to 0.11. It leaves real objects, and the categories seen mostly as real, at 0.14. What survives every control is
+the part of the size relation not explained by how big, how far, what kind, or how often depicted the objects are in
+children's views.
+
+### 5.4 Inanimate objects vs animals
 
 ![animacy and human similarity](figures/realworld_size/fig10_animacy_human.png)
 
-**Inanimate objects vs animals** (`analysis/realworld_size_rdm_animacy.py`). In adults, real-world size organizes
-inanimate objects more than animals. The same holds here. Among the 133 inanimate categories rho = 0.36 (0.16 with
-visual size, distance and depiction controlled; both p < .0001). Among the 17 animal categories it is weak and not
-reliable (0.17, p = .09; 0.11, p = .18). The animal test has little power (136 pairs), and almost all animal views are
-toys and pictures. With 395 categories the pattern is the same (inanimate 0.42 and 0.19; animals 0.18, p = .01, and
-0.12, p = .07).
+In adults, real-world size organizes inanimate objects more than animals (`analysis/realworld_size_rdm_animacy.py`).
+The same holds here. Among the 133 inanimate categories rho = 0.36 (0.16 with visual size, distance and depiction
+controlled; both p < .0001). Among the 17 animal categories it is weak and not reliable (0.17, p = .09; 0.11, p = .18).
+The animal test has little power (136 pairs), and almost all animal views are toys and pictures. With 395 categories
+the pattern is the same (inanimate 0.42 and 0.19; animals 0.18, p = .01, and 0.12, p = .07).
 
-**Human similarity** (`analysis/realworld_size_human_sim.py`). DINOv3 could organize categories by size in a way
-people do not. We compared its RDM with similarity from the THINGS odd-one-out task (Hebart et al., 2023; the 66-
-dimension embedding's predicted choice probabilities, averaged over each category's THINGS concepts). DINOv3 agreed
-with human similarity (rho = 0.46). Human similarity tracked real-world size only weakly (0.10). Controlling for it
-barely changed the size effect (0.27 to 0.25). With human similarity plus visual size, distance, animacy, domain and
-depiction controlled, rho was 0.10 (real objects 0.13; both p < .0001). So the size structure in embeddings of
-children's views is mostly not the structure in human similarity judgments. Human similarity includes some size
-knowledge, so this is a conservative test.
+### 5.5 Human similarity (THINGS odd-one-out)
+
+**Why.** DINOv3 groups objects by kind, and kinds differ in size (furniture is big, cutlery is small). The size
+structure could then be a by-product of the semantic similarity people also use. To test this we built a human RDM and
+used it two ways: as something to compare DINOv3 with, and as one more control (`analysis/realworld_size_human_sim.py`).
+
+**The human RDM.** In the THINGS triplet task (Hebart et al., 2023), adults saw three objects and picked the odd one
+out, millions of times over 1,854 concepts. A 66-dimension embedding (SPoSE) was fit to those choices, and THINGS-data
+gives from it a 1,854 × 1,854 similarity: the predicted probability that two concepts are kept together, averaged over
+every possible third object (`spose_similarity.mat`, OSF f5rn6). For each of our categories we take the THINGS concepts
+its size rating uses (the exact match, or the several concepts mapped to a broad category like *utensil*), average the
+similarity over those concept pairs, and set human distance = 1 − similarity. The six example categories:
+
+| human distance | spoon | cup | pillow | cat | chair | couch |
+|---|---|---|---|---|---|---|
+| spoon | 0 | 0.30 | 0.75 | 0.91 | 0.54 | 0.72 |
+| cup | 0.30 | 0 | 0.53 | 0.88 | 0.43 | 0.56 |
+| pillow | 0.75 | 0.53 | 0 | 0.84 | 0.34 | 0.19 |
+| cat | 0.91 | 0.88 | 0.84 | 0 | 0.87 | 0.80 |
+| chair | 0.54 | 0.43 | 0.34 | 0.87 | 0 | 0.18 |
+| couch | 0.72 | 0.56 | 0.19 | 0.80 | 0.18 | 0 |
+
+The pattern resembles DINOv3's: kitchen things together, furniture together, cat apart.
+
+**The tests.** All are Spearman rho over the category pairs, with permutation p (10,000 shuffles of the first matrix's
+category labels; `results/realworld_size/rdm_human.csv`).
+
+| test | first matrix | second matrix | controlled for | rho, all formats (150) / real (147) | reads as |
+|---|---|---|---|---|---|
+| DINOv3 vs human | DINOv3 RDM | human RDM | — | .46 / .43 | DINOv3 and people group objects similarly |
+| human vs size | human RDM | size difference | — | .10 / .09 (p < .001) | people's similarity judgments track size only weakly |
+| human vs size, controlled | human RDM | size difference | visual size, distance, animacy, domain, depiction | .05 / .05 (p = .04) | almost nothing left |
+| DINOv3 vs size | DINOv3 RDM | size difference | — | .27 / .30 | the main result |
+| DINOv3 vs size, beyond humans | DINOv3 RDM | size difference | human RDM | .25 / .29 | human similarity explains little of it |
+| DINOv3 vs size, all controls | DINOv3 RDM | size difference | visual size, distance, animacy, domain, depiction | .11 / .14 | as in 5.3 |
+| DINOv3 vs size, all controls + human | DINOv3 RDM | size difference | all of the above + human RDM | .10 / .13 | adding human similarity removes .01 |
+
+*Every DINOv3 row p < .0001.*
+
+**What this shows.** The size structure in DINOv3's RDM is not borrowed from the semantic similarity people use in the
+triplet task. If DINOv3 only grouped objects "the way people do", controlling for human similarity would have removed
+the size relation; it lowered it by 0.02.
+
+**What it does not show.**
+- That people lack size knowledge. They made the size ratings. The triplet task rewards picking the odd *kind* of
+  thing, so size rarely decides a choice. SPoSE does have a size-like dimension, so human similarity includes some size
+  knowledge and this is a conservative control.
+- Where the size structure comes from: children's views, or DINOv3 itself. Both are in the RDM (Section 9).
 
 ## 6. The relationship holds across slices of the data and in every child
 
@@ -296,6 +426,14 @@ Results: `results/realworld_size_expanded/` and `results/realworld_size_new/`; f
 
 - **Distances** depend on the camera's specified focal length. Comparisons between size groups do not.
 - **DINOv3 describes the images, not children's representations.** We say "embeddings of children's views".
+- **Children's views or the model?** Every RDM result is DINOv3, an adult-web-trained model, applied to children's
+  crops. Size structure could come from what children see, from DINOv3 itself, or both. Separating them needs a
+  baseline: the same RDM from DINOv3 on canonical photos of the same categories (THINGS images match 139 of the 150),
+  then whether children's-view RDMs carry more, less or different size structure. Not yet done.
+- **Crops are resized** to a fixed input, so screen size is not given to the model directly; the visual-size control
+  handles what leaks through (resolution, blur, context in the box).
+- **Human similarity is one task.** THINGS odd-one-out reflects which objects people group together, which rarely
+  turns on size. It is not a measure of people's size knowledge.
 - **The size ratings come from adults** and describe the concept, not the particular objects children saw.
 - **Detections are Qwen's,** and so is the real-vs-depiction label.
 - **Mobility:** we did not measure it, so the age results cannot speak to it directly.
@@ -317,4 +455,5 @@ Results: `results/realworld_size_expanded/` and `results/realworld_size_new/`; f
 | RDM tests: permutations, depiction, each child | `analysis/realworld_size_rdm_tests.py` → `rdm_tests.csv`, `rdm_tests_children.csv`, fig9 |
 | Inanimate vs animals | `analysis/realworld_size_rdm_animacy.py` → `rdm_animacy.csv` |
 | Human similarity (THINGS odd-one-out) | `analysis/realworld_size_human_sim.py` → `rdm_human.csv`; fig10 by `analysis/realworld_size_fig10.py` |
+| The three matrices, worked example (Section 5.1) | `analysis/realworld_size_fig11.py` → fig11 |
 | Data (lab only) | `data/private/boxes_depth.parquet`, `data/private/dino_sums.npz`, built by `export/export_realworld_size.py` |
