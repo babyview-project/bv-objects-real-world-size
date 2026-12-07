@@ -1,0 +1,17 @@
+boxes,measure,rho_size,lo,hi,categories,rho_inanimate
+real,dist_m,0.581,0.481,0.665,245,0.606
+real,area_pct,0.705,0.615,0.781,245,0.704
+real,la_sd,0.141,0.001,0.275,244,0.178
+real,la_range,0.138,0.008,0.275,245,0.194
+real,ld_sd,0.462,0.349,0.565,244,0.501
+real,near05,-0.495,-0.593,-0.387,245,-0.53
+real,depicted,,,,245,
+real,area_near_pct,0.729,0.638,0.805,241,0.748
+all formats,dist_m,0.504,0.381,0.616,245,0.579
+all formats,area_pct,0.696,0.611,0.764,245,0.712
+all formats,la_sd,0.111,-0.023,0.233,245,0.139
+all formats,la_range,0.137,0.006,0.258,245,0.164
+all formats,ld_sd,0.517,0.414,0.613,245,0.514
+all formats,near05,-0.447,-0.551,-0.334,245,-0.522
+all formats,depicted,-0.046,-0.185,0.086,245,-0.128
+all formats,area_near_pct,0.655,0.563,0.74,245,0.698

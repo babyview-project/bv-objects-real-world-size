@@ -20,6 +20,11 @@ shared with the BabyView objects manuscript (object-detection repo), but this pr
 analysis/
   realworld_size.py             real-world size: distance, visual size, depictions, embeddings (stages: analyze, claims)
   realworld_size_age.py         real-world size: why object distance stays flat with age (also draws fig8)
+  realworld_size_small_age.py   expanded set: do small objects get closer with age? (category, activity, hands)
+  realworld_size_rdm_tests.py   RDM ~ size: permutation tests, depiction control, each child (fig9)
+  realworld_size_rdm_animacy.py RDM ~ size among inanimate objects vs animals
+  realworld_size_human_sim.py   DINOv3 RDM vs THINGS odd-one-out similarity; size beyond it
+  realworld_size_fig10.py       fig10: animacy and human similarity
   realworld_size_figures.py     figures/realworld_size/ fig1-7
   age_scene.py                  age changes in every frame measure; context by age; does context explain them
   size_within_category.py       same objects smaller, or different objects? (within-category size by age)
@@ -30,6 +35,7 @@ export/
   export_data.py                builds data/private/ from the object-detection repo's outputs (lab server only)
   export_realworld_size.py      adds boxes_depth.parquet and dino_sums.npz (lab server only)
   export_realworld_size_expanded.py   the same for the expanded set, 395 categories (data/private/expanded/; lab only)
+  export_small_hands.py         small objects of the expanded set with Qwen hand overlap (lab only)
 pipeline/                       provenance copies of the preprocessing scripts; not runnable here (see pipeline/README.md)
 data/
   included_categories_qwen_core.txt   the 150 main-set categories
@@ -67,6 +73,14 @@ python analysis/realworld_size_age.py
 # the same on the expanded set (395 categories): results/realworld_size_expanded/, figures/realworld_size_expanded/
 python export/export_realworld_size_expanded.py   # lab server only, ~5 min (already done)
 RWS_SET=expanded python analysis/realworld_size.py analyze   # then claims, realworld_size_age.py, realworld_size_figures.py
+RWS_SET=new python analysis/realworld_size.py analyze        # the 245 new categories alone (held-out test); same stages
+python export/export_small_hands.py && python analysis/realworld_size_small_age.py   # small objects and age
+# reviewer checks (150 categories; RWS_SET=expanded|new for the other sets). The human-similarity check needs
+# THINGS-data's spose_similarity.mat (OSF f5rn6, data/) in /data2/j7yang/ext/things_behavior/
+OMP_NUM_THREADS=1 python analysis/realworld_size_rdm_tests.py   # ~5 min; permutations
+python analysis/realworld_size_rdm_animacy.py
+python analysis/realworld_size_human_sim.py
+python analysis/realworld_size_fig10.py
 
 # age changes
 python analysis/age_scene.py               # ~15 min (frame-level fixed-effects models)

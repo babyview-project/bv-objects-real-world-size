@@ -1,0 +1,11 @@
+slice,group,categories,controls,rho,p_perm
+all,inanimate,133,none,0.36379,0.0001
+all,inanimate,133,"visual size, distance, depiction",0.1634,0.0001
+all,inanimate,133,+ domain,0.15386,0.0001
+all,animals,17,none,0.16511,0.08769
+all,animals,17,"visual size, distance, depiction",0.1091,0.17658
+real,inanimate,131,none,0.34241,0.0001
+real,inanimate,131,"visual size, distance, depiction",0.14369,0.0001
+real,inanimate,131,+ domain,0.13419,0.0001
+real,animals,16,none,0.03568,0.35176
+real,animals,16,"visual size, distance, depiction",0.05901,0.29807

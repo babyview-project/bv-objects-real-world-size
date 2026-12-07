@@ -20,12 +20,14 @@ Embeddings: data/private/dino_sums.npz (DINOv3 sums per child x category x real 
   python analysis/realworld_size.py analyze
   python analysis/realworld_size.py claims
   RWS_SET=expanded python analysis/realworld_size.py analyze|claims   # the expanded category set (see below)
+  RWS_SET=new python analysis/realworld_size.py analyze|claims        # only its 245 categories outside the main set
 Outputs: results/realworld_size/*.csv (category-level and aggregate only)
 
 Category sets (RWS_SET): main (default) = the 150 main-set categories; expanded = the main set plus every other Qwen
 category with an exact THINGS match, >= 20 children and >= 500 boxes, that did not fail the crowd check and is not a body
 part or a person (export/export_realworld_size_expanded.py). Expanded reads data/realworld_size_ratings_expanded.csv and
-data/private/expanded/, and writes results/realworld_size_expanded/. Size groups are thirds of whichever set is used.
+data/private/expanded/, and writes results/realworld_size_expanded/. new = the expanded set minus the main set (a held-out
+test; same data, results/realworld_size_new/). Size groups are thirds of whichever set is used.
 """
 from __future__ import annotations
 
@@ -40,9 +42,9 @@ from scipy.spatial.distance import pdist, squareform
 
 ROOT = Path(__file__).resolve().parents[1]
 SET = os.environ.get("RWS_SET", "main")
-assert SET in ("main", "expanded"), f"RWS_SET must be main or expanded, not {SET}"
-SFX = "" if SET == "main" else "_expanded"
-PRIV_BASE = ROOT / "data" / "private"                     # frames.parquet: same for both sets
+assert SET in ("main", "expanded", "new"), f"RWS_SET must be main, expanded or new, not {SET}"
+SFX = "" if SET == "main" else f"_{SET}"
+PRIV_BASE = ROOT / "data" / "private"                     # frames.parquet: same for every set
 PRIV = PRIV_BASE if SET == "main" else PRIV_BASE / "expanded"
 RES = ROOT / "results" / f"realworld_size{SFX}"
 FIG = ROOT / "figures" / f"realworld_size{SFX}"
@@ -51,20 +53,26 @@ KEYS = ["real", "near", "large", "older"]
 
 
 def ratings() -> pd.DataFrame:
-    R = pd.read_csv(ROOT / "data" / f"realworld_size_ratings{SFX}.csv", index_col=0)
+    if SET == "new":                                      # the expanded set without the 150 main-set categories
+        R = pd.read_csv(ROOT / "data" / "realworld_size_ratings_expanded.csv", index_col=0)
+        R = R[~R.main_set]
+    else:
+        R = pd.read_csv(ROOT / "data" / f"realworld_size_ratings{SFX}.csv", index_col=0)
     return R.rename(columns={"things_median_size": "things_median"})
 
 
 def load_boxes() -> pd.DataFrame:
     """Boxes with the column names the analyses use (unit = child pseudonym, cat = category, d = distance in m)."""
     b = pd.read_parquet(PRIV / "boxes_depth.parquet")
+    b = b[b.category.isin(ratings().index)].reset_index(drop=True)
     return b.rename(columns={"child": "unit", "video": "video_id", "category": "cat", "distance_m": "d"})
 
 
 def load_sums():
     z = np.load(PRIV / "dino_sums.npz")
-    K = pd.DataFrame({"unit": z["child"], "cat": z["category"], **{k: z[k] for k in KEYS}, "n": z["n"]})
-    return K, z["sums"].astype(np.float64)
+    keep = np.isin(z["category"], ratings().index)
+    K = pd.DataFrame({"unit": z["child"], "cat": z["category"], **{k: z[k] for k in KEYS}, "n": z["n"]})[keep].reset_index(drop=True)
+    return K, z["sums"][keep].astype(np.float64)
 
 
 # ---------------------------------------------------------------- analyze helpers

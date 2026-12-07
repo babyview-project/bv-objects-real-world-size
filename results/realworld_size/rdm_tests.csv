@@ -1,0 +1,19 @@
+slice,categories,controls,rho,p_perm,null_97_5
+all,150,none,0.27089,0.0001,0.02034
+all,150,+ visual size,0.17598,0.0001,0.02026
+all,150,+ distance,0.1503,0.0001,0.02068
+all,150,+ animacy,0.1474,0.0001,0.01996
+all,150,+ domain,0.13957,0.0001,0.0196
+all,150,+ depiction,0.11022,0.0001,0.02062
+real,147,none,0.30098,0.0001,0.02036
+real,147,+ visual size,0.17983,0.0001,0.02035
+real,147,+ distance,0.15303,0.0001,0.02013
+real,147,+ animacy,0.14843,0.0001,0.01976
+real,147,+ domain,0.14203,0.0001,0.01994
+real,147,+ depiction,0.13583,0.0001,0.01987
+"all, categories <= 50% depicted",116,none,0.34698,0.0001,0.02536
+"all, categories <= 50% depicted",116,+ visual size,0.18598,0.0001,0.02546
+"all, categories <= 50% depicted",116,+ distance,0.13956,0.0001,0.02421
+"all, categories <= 50% depicted",116,+ animacy,0.13957,0.0001,0.02486
+"all, categories <= 50% depicted",116,+ domain,0.1313,0.0001,0.02453
+"all, categories <= 50% depicted",116,+ depiction,0.1384,0.0001,0.02464

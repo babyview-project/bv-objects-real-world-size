@@ -1,0 +1,15 @@
+slice,categories,test,rho,p_perm
+all,150,DINOv3 ~ human,0.45707,0.0001
+all,150,human ~ size difference,0.10419,0.0006
+all,150,DINOv3 ~ size difference,0.27089,0.0001
+all,150,DINOv3 ~ size | human,0.2524,0.0001
+all,150,DINOv3 ~ size | controls (+ depiction),0.11022,0.0001
+all,150,DINOv3 ~ size | human + controls (+ depiction),0.09774,0.0001
+all,150,human ~ size | controls (+ depiction),0.05275,0.0353
+real,147,DINOv3 ~ human,0.42744,0.0001
+real,147,human ~ size difference,0.0934,0.0006
+real,147,DINOv3 ~ size difference,0.30098,0.0001
+real,147,DINOv3 ~ size | human,0.29003,0.0001
+real,147,DINOv3 ~ size | controls (+ depiction),0.13583,0.0001
+real,147,DINOv3 ~ size | human + controls (+ depiction),0.12628,0.0001
+real,147,human ~ size | controls (+ depiction),0.05054,0.0418
