@@ -1,7 +1,7 @@
 # bv-objects-real-world-size
 
 Code, summary results and figures for our VSS 2026 abstract *Real real-world size: How children experience object
-categories of different real-world sizes in everyday life*, from BabyView head-camera video (35 children aged 5–36
+categories of different real-world sizes in everyday life*, from BabyView head-camera video (35 children aged 6–37
 months, recorded at home). It covers how far away objects of different real-world sizes are, how much of the view they
 fill, how often children see them as depictions, and whether DINOv3 embeddings of children's views carry real-world
 size. Results and figures are written up in [`REPORT_real_world_size.md`](REPORT_real_world_size.md).
@@ -23,6 +23,8 @@ analysis/
   realworld_size_small_age.py   expanded set: do small objects get closer with age? (category, activity, hands)
   realworld_size_rdm_tests.py   RDM ~ size: permutation tests, depiction control, each child (fig9)
   realworld_size_rdm_animacy.py RDM ~ size among inanimate objects vs animals
+  realworld_size_rdm_animacy_children.py  the inanimate RDM ~ size test in each child; set level without depiction
+  realworld_size_children_effects.py      each size-group effect (distance, visual size, within 0.5 m) in each child
   realworld_size_human_sim.py   DINOv3 RDM vs THINGS odd-one-out similarity; size beyond it
   realworld_size_fig10.py       fig10: animacy and human similarity
   realworld_size_fig11.py       fig11: size-difference, DINOv3 and human matrices side by side; worked example
@@ -46,7 +48,9 @@ data/
   realworld_size_ratings_expanded.csv its THINGSplus ratings
   private/                            frame and box tables (git-ignored; lab only; see Data)
 results/
-  realworld_size/               real-world size tables (claims.csv: estimates and 95% CIs for the abstract numbers)
+  realworld_size/               real-world size tables (abstract numbers: claims.csv for distance and visual size;
+                                rdm_animacy.csv and rdm_animacy_nodep.csv for the inanimate RDM;
+                                rdm_animacy_children.csv and children_effects.csv for each child)
   *.csv                         age-changes tables; detection_validation.csv (see below)
 figures/
   realworld_size/               fig1 distance and visual size, fig2 near views, fig3 categories, fig4 depictions,
@@ -80,6 +84,8 @@ python export/export_small_hands.py && python analysis/realworld_size_small_age.
 # THINGS-data's spose_similarity.mat (OSF f5rn6, data/) in /data2/j7yang/ext/things_behavior/
 OMP_NUM_THREADS=1 python analysis/realworld_size_rdm_tests.py   # ~5 min; permutations
 python analysis/realworld_size_rdm_animacy.py
+OMP_NUM_THREADS=1 python analysis/realworld_size_rdm_animacy_children.py   # ~5 min
+python analysis/realworld_size_children_effects.py   # ~2 min; bootstrap over each child's videos
 python analysis/realworld_size_human_sim.py
 python analysis/realworld_size_fig10.py
 python analysis/realworld_size_fig11.py

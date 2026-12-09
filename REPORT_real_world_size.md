@@ -16,7 +16,8 @@ Big objects were farther from children than small objects, yet still took up muc
 came within 0.5 m, but even then stayed small in view. Vehicles and wild and farm animals were the exception: children
 saw them almost only as toys, books and screens. In DINOv3 embeddings of children's object views, categories closer in
 real-world size had more similar embeddings. This held after accounting for visual size, distance, animacy, semantic
-domain and depiction, and it held in every child. It was carried by inanimate objects and was largely independent of
+domain and depiction, and it held in every child, as did the visual-size difference; the other size effects held in at
+least 28 of 32 children. It was carried by inanimate objects and was largely independent of
 human similarity judgments (THINGS odd-one-out). As children got older, the scenes they viewed became deeper, but objects
 of the same category stayed at similar distances. All of this held, mostly more strongly, with 395 categories.
 
@@ -237,6 +238,13 @@ controlled; both p < .0001). Among the 17 animal categories it is weak and not r
 The animal test has little power (136 pairs), and almost all animal views are toys and pictures. With 395 categories
 the pattern is the same (inanimate 0.42 and 0.19; animals 0.18, p = .01, and 0.12, p = .07).
 
+Controlling visual size, distance and domain without depiction, the inanimate value is 0.19 (p < .0001; real objects
+0.14). The inanimate test also holds in each child (`analysis/realworld_size_rdm_animacy_children.py`; the 32 children
+with at least 30 categories, 37–121 inanimate categories each, 2,000 permutations per child). Every one of the 32 was
+positive and significant (p < .05) at every step: no controls (mean rho = 0.31 [0.29, 0.32]), visual size, distance and
+domain (0.18 [0.17, 0.19]), and with depiction added (0.16 [0.15, 0.17]) (`results/realworld_size/rdm_animacy_children.csv`,
+rows in random order).
+
 ### 5.5 Human similarity (THINGS odd-one-out)
 
 **Why.** DINOv3 groups objects by kind, and kinds differ in size (furniture is big, cutlery is small). The size
@@ -286,7 +294,7 @@ the size relation; it lowered it by 0.02.
   knowledge and this is a conservative control.
 - Where the size structure comes from: children's views, or DINOv3 itself. Both are in the RDM (Section 9).
 
-## 6. The relationship holds across slices of the data and in every child
+## 6. The relationships hold across slices of the data and in (nearly) every child
 
 ![robustness](figures/realworld_size/fig6_robustness.png)
 
@@ -311,6 +319,20 @@ We also computed it for each child separately, using the 32 children with at lea
 positive (mean rho = 0.24, and 0.14 [0.13, 0.15] with all controls). Tested by permutation within each child (2,000
 shuffles), all 32 were significant (p < .05) without and with controls, and 31 of 32 with the depiction control added
 (`results/realworld_size/rdm_tests_children.csv`, rows in random order).
+
+The size-group effects were also tested in each of these 32 children, for real inanimate objects
+(`analysis/realworld_size_children_effects.py`; 95% CI by resampling each child's videos, 1,000 draws;
+`results/realworld_size/children_effects.csv`):
+
+| effect | right direction | CI excludes no effect | median over children |
+|---|---|---|---|
+| big objects fill more of the frame than small ones | 32 of 32 | 32 | 7.3× |
+| within 0.5 m, big objects fill more of the frame than small ones | 32 of 32 | 32 | 10.2× |
+| big objects farther away than small ones | 31 of 32 | 29 | 1.8× |
+| small objects more often within 0.5 m | 29 of 32 | 28 | 9.6 points |
+
+Small objects within 0.5 m filled 2.0–5.4% of the frame (median over children 3.5%). Vehicles were mostly depictions
+for 29 of the 30 children with at least 20 vehicle boxes (median 92%).
 
 ## 7. Development: deeper scenes, same objects
 
@@ -357,7 +379,7 @@ small 115–204, medium 204–263, big 264–399). None of them was used to buil
 | distance, big / medium | 1.03× [0.94, 1.12] | 1.52× [1.40, 1.65] | 2.36× [2.13, 2.65] |
 | share of the frame, big / small | 8.2× [7.1, 9.4] | 8.4× [7.4, 9.5] | 9.7× [6.1, 14.9] |
 | views within 0.5 m, small − big | 9 points [6.5, 11.7] | 14 points [12.5, 16.5] | 20 points [17.3, 23.6] |
-| share of the frame within 0.5 m: small, big | 3.6%, 36% | 2.3%, 31% | 1.2%, 24% |
+| share of the frame within 0.5 m: small, big | 3.5%, 36% | 2.3%, 31% | 1.2%, 24% |
 | Spearman, size vs distance (categories, real) | .44 [.29, .58] | .54 [.45, .61] | .58 [.48, .66] |
 | Spearman, size vs visual size (real) | .71 [.61, .78] | .72 [.65, .77] | .70 [.62, .78] |
 | RDM ~ size difference, no controls | .27 [.19, .36] | .36 [.31, .41] | .40 [.34, .47] |
@@ -444,7 +466,7 @@ Results: `results/realworld_size_expanded/` and `results/realworld_size_new/`; f
 |---|---|
 | Analyses | `analysis/realworld_size.py` (`analyze`, `claims`), `analysis/realworld_size_age.py` |
 | Figures | `analysis/realworld_size_figures.py` → `figures/realworld_size/` |
-| Every number in the abstract, with its CI | `results/realworld_size/claims.csv` |
+| Numbers in the abstract | `results/realworld_size/claims.csv` (distance, visual size, with CIs), `rdm_animacy.csv`, `rdm_animacy_nodep.csv` (inanimate RDM), `rdm_animacy_children.csv`, `children_effects.csv` (each child), `depicted_vehicles_animals.csv` |
 | Size groups, category stats, depictions | `size_groups.csv`, `size_correlations.csv`, `category_stats_{real,all}.csv`, `depicted_vehicles_animals.csv`, `domains.csv` |
 | RDM results | `rdm_size.csv`, `rdm_size_controls.csv`, `rdm_slice_agreement.csv` |
 | Age | `development.csv`, `age_diagnostics.csv`, `age_by_category.csv`, `age_category_share.csv` |
@@ -454,6 +476,8 @@ Results: `results/realworld_size_expanded/` and `results/realworld_size_new/`; f
 | Small objects and age | `analysis/realworld_size_small_age.py` (data from `export/export_small_hands.py`) → `results/realworld_size_expanded/small_age*.csv` |
 | RDM tests: permutations, depiction, each child | `analysis/realworld_size_rdm_tests.py` → `rdm_tests.csv`, `rdm_tests_children.csv`, fig9 |
 | Inanimate vs animals | `analysis/realworld_size_rdm_animacy.py` → `rdm_animacy.csv` |
+| Inanimate RDM in each child; set level without depiction | `analysis/realworld_size_rdm_animacy_children.py` → `rdm_animacy_children.csv`, `rdm_animacy_nodep.csv` |
+| Size-group effects in each child | `analysis/realworld_size_children_effects.py` → `children_effects.csv` |
 | Human similarity (THINGS odd-one-out) | `analysis/realworld_size_human_sim.py` → `rdm_human.csv`; fig10 by `analysis/realworld_size_fig10.py` |
 | The three matrices, worked example (Section 5.1) | `analysis/realworld_size_fig11.py` → fig11 |
 | Data (lab only) | `data/private/boxes_depth.parquet`, `data/private/dino_sums.npz`, built by `export/export_realworld_size.py` |
